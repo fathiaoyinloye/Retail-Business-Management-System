@@ -1,0 +1,32 @@
+{
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "java.import.gradle.enabled": false,
+  "java.import.maven.enabled": true,
+  "java.save.actions.organizeImports": true,
+  "java.format.save.enabled": true,
+  "java.format.settings.url": "https://raw.githubusercontent.com/redhat-developer/vscode-java-redhat-profile/master/profiles/intellij-idea-code-formatter-profile.xml",
+  "redhat.java.refactoring.accessibilitySupport": "platform",
+  "typescript.tscAutoSave": "afterDelay",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "typescript.experimentalDecorators": true,
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "editor.formatOnSave": true,
+  "editor.rulers": [120],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}

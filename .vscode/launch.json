@@ -1,0 +1,31 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot Maven",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "vmArgs": "",
+      "program": "${workspaceFolder}/backend/mvnw",
+      "args": "spring-boot:run",
+      "dependencies": [],
+      "stopAll": true,
+      "encoding": "utf-8"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot: Debug",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "",
+      "projectName": "rbf-backend",
+      "vmArgs": "-Xms512m -Xmx1024m",
+      "program": "${workspaceFolder}/backend/target/rbf-backend-1.0.0-SNAPSHOT.jar",
+      "hasDependsOn": "Spring Boot Maven",
+      "dependsOn": "Spring Boot Maven",
+      "stopAll": true,
+      "encoding": "utf-8"
+    }
+  ]
+}
