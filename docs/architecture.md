@@ -48,6 +48,46 @@ The following technologies are proposed for the project. Status is marked **Appr
 - All external communication (including frontend-backend) occurs over HTTPS.
 - API endpoints are versioned at the path level (e.g., `/api/v1/...`) to allow controlled evolution.
 
+## A. Backend Foundation
+
+The backend will use the already-approved stack:
+- Java 21
+- Spring Boot
+- Maven
+- PostgreSQL
+- Spring Data JPA / Hibernate
+- Flyway
+- Spring Security
+- Modular Monolith architecture
+
+The initial backend foundation should establish:
+
+1. **Project and module structure** — Maven multi-module project with the approved modular monolith modules (`shared`, `identity`, `business`, `shop`, `product`, `inventory`, `purchase`, `sales`, `audit`, `reporting`). The `shared` module is the foundation with no business module dependencies.
+2. **Application configuration** — Spring Boot `application.yml`/`application.properties` with default settings, profile support for development and deployment environments.
+3. **PostgreSQL connectivity** — Database configuration via Spring Data JPA, connection pooling (HikariCP), and connection setup for the shared-schema multi-tenancy model.
+4. **Flyway migration setup** — Flyway baseline migration representing the initial shared-schema state. All subsequent schema changes are managed through Flyway. Hibernate must not automatically modify production schemas (`spring.jpa.hibernate.ddl-auto=none`).
+5. **Foundational domain models and mappings** — JPA entity mappings for the foundational models needed for application foundation, evolved through Flyway migrations from the ERD. Do not blindly generate every ERD entity in one batch; evolve the database through Flyway migrations. Never modify previously applied migrations. Validate database mappings and constraints as implementation progresses.
+6. **Standard API response structure** — Consistent `ApiError` response model (see Section 12) and successful response patterns for all endpoints.
+7. **Centralised exception handling** — `@RestControllerAdvice` and `@ExceptionHandler` for consistent error responses containing: timestamp, status, code, message, path, and fieldErrors. Handle authentication and access-denied exceptions through Spring Security `AuthenticationEntryPoint` and `AccessDeniedHandler` with responses following the same API error contract.
+8. **Health check endpoint** — `/actuator/health` or custom health endpoint to verify backend is running and database connectivity is functional.
+9. **OpenAPI documentation and Swagger UI** — OpenAPI 3.0 documentation using Springdoc-openapi or Springfox, so developers can inspect available endpoints, review request and response structures, test endpoints through the browser, and understand API contracts. Treat the specific OpenAPI integration dependency as an implementation choice to verify against Spring Boot compatibility before adding it.
+
+Do not implement business services or actual sales, purchase, or inventory workflows during this foundation stage.
+
+## B. Domain Model Preparation
+
+The ERD is the authoritative data model reference.
+
+Establish only the foundational models and mappings needed for the initial application foundation.
+
+Important:
+- Do not blindly generate every ERD entity in one batch.
+- Do not implement business behaviour prematurely.
+- Do not duplicate or contradict the ERD.
+- Evolve the database through Flyway migrations.
+- Never modify previously applied migrations.
+- Validate database mappings and constraints as implementation progresses.
+
 ## 4. Backend Architecture
 
 The backend is a single Spring Boot application organized into independent business-capability modules. The modular monolith pattern ensures that the application is a single deployable artifact (JAR) that contains multiple independent modules, each corresponding to a business capability.
@@ -149,6 +189,28 @@ Each feature folder contains:
 - For the MVP, React state (useState, useReducer) is sufficient. Global state (e.g., current user, selected shop) is managed via React Context.
 - No Redux or Zustand is introduced initially; complexity is added only if the state tree becomes unmanageable.
 
+## D. Frontend Foundation
+
+The approved frontend stack remains:
+- React
+- TypeScript
+- Vite
+
+The initial frontend should be deliberately minimal.
+
+Establish:
+- **Application entry point** — Vite-configured React application with TypeScript.
+- **Basic application layout** — Shell structure with main content area.
+- **Navigation/sidebar placeholder** — Placeholder navigation component reflecting the backend module structure.
+- **Login screen placeholder** — Authentication screen for user login.
+- **Dashboard placeholder** — High-level dashboard view for development verification.
+- **API connectivity status** — Display indicating whether the frontend can reach the backend API.
+- **Environment-based backend API URL** — Backend API URL configured via environment variables, with different values for development and deployment environments.
+
+The objective is to provide a visible application shell for development and verify frontend/backend communication.
+
+Do not implement full business screens or workflows yet.
+
 ## 8. API Communication
 
 ### Approved API Communication Decision
@@ -164,6 +226,16 @@ Each feature folder contains:
 - API endpoints are versioned at the path level (e.g., `/api/v1/...`) to allow controlled evolution.
 - The frontend and backend contract is defined by DTOs; the frontend maps responses to TypeScript types.
 - API error responses follow the `ApiError` model (see Section 12).
+
+### C. API Documentation
+
+Use OpenAPI documentation with Swagger UI so developers can:
+- Inspect available endpoints.
+- Review request and response structures.
+- Test endpoints through the browser.
+- Understand API contracts.
+
+The specific OpenAPI integration dependency (e.g., Springdoc-openapi, Springfox) is treated as an implementation choice to verify against Spring Boot compatibility before adding it to the project. The OpenAPI specification should define the API contracts derived from the backend DTOs, and Swagger UI should be available at the standard development path for endpoint inspection and testing.
 
 ## 9. Database Architecture
 
@@ -482,6 +554,69 @@ The following implementation details remain open and will be resolved during det
 - **Whether PostgreSQL Row-Level Security should be introduced later**: RLS is deferred for the MVP; evaluation for a future release may reconsider this decision based on tenancy isolation requirements.
 
 ---
+
+### Status Legend
+
+Throughout this document, architectural decisions are marked with a status that distinguishes approved directions from open matters:
+
+- **Approved**: The decision is confirmed and must guide future implementation. All decisions numbered 1.1–1.22 in the instructions are **Approved** unless otherwise noted.
+- **Proposed**: The direction is under consideration but has not been formally approved; such items appear where the document describes the current architectural direction without claiming final approval.
+- **Open**: The decision remains unresolved and requires further discussion or design work; these appear in Section 20 (Deferred Decisions) and throughout Section 17 (Known Risks and Open Questions) where explicitly marked.
+
+### Document History
+
+- **Initial creation**: Architecture documentation for RBMS modular monolith project.
+- **Approved decisions integrated**: All 22 numbered decisions (1.1–1.22) from the instructions, plus database migration and architectural constraints.
+- **Deferred decisions**: Recorded in Section 20 for future resolution.
+- **No source code or configuration files modified**: This task documentation only.
+
+## E. Early Deployment Strategy
+
+The project should establish deployment early rather than waiting until business features are complete.
+
+Initial deployment scope:
+- Deploy the backend foundation.
+- Deploy the minimal frontend.
+- Configure the database connection.
+- Configure frontend-to-backend communication.
+- Verify the deployed health endpoint.
+- Verify that frontend API requests reach the deployed backend.
+
+Requirements:
+- Use environment variables for environment-specific configuration.
+- Keep development and deployment configuration separate.
+- Do not commit credentials, secrets or production environment files.
+- Never hardcode deployment URLs or database credentials.
+- Keep deployment provider and infrastructure choices open until explicitly decided.
+- Do not describe the initial deployment as production-ready.
+
+## F. Development Sequence
+
+Record the following preferred implementation sequence:
+
+1. Project structure and configuration.
+2. Database connection and Flyway setup.
+3. Foundational domain models and mappings.
+4. Standard API response structure.
+5. Centralised exception handling.
+6. Health check.
+7. OpenAPI and Swagger UI.
+8. Minimal frontend shell.
+9. Frontend/backend connectivity.
+10. Initial deployment and environment configuration.
+11. Verification of the deployed foundation.
+
+No business services or workflows should be introduced during this foundation phase.
+
+## G. Development Environment
+
+Record that:
+- IntelliJ IDEA remains a valid development environment.
+- The developer is considering Visual Studio Code for agent-assisted development.
+- VS Code is an optional editor choice, not an application architecture decision.
+- The application must remain buildable and testable through Maven independently of the IDE.
+
+Do not make VS Code a mandatory project dependency.
 
 ### Status Legend
 
