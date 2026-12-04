@@ -53,7 +53,61 @@ Before implementation, the developer/coding agent must:
 - **Verify business rules, tenant isolation, authorisation, and data integrity** where applicable — particularly for inventory operations, stock movement ledger consistency, cost price access control, and tenant isolation checks.
 - **Never claim successful verification without executing it** — if tests fail, report the failures and do not mark the task complete until they are resolved.
 - **Cover the important test levels** as described in `docs/code_standard.md` Section 8 (unit, integration, architecture).
+workflow content
 
+
+### 8. Mandatory Phase Workflow
+
+The following workflow must be observed for each phase. Deviation from this workflow requires approval from the project lead.
+
+**1. Discuss and approve significant decisions for the phase.**
+   - Before implementation begins, all significant architectural, design, and scope decisions must be discussed and approved.
+   - Approved decisions are recorded in the roadmap and marked as \`Approved\`.
+   - Unresolved or proposed decisions remain marked as \`Open\` or \`Proposed\`.
+
+**2. Produce one comprehensive implementation prompt.**
+   - The developer/coding agent produces a single, comprehensive implementation prompt that clearly defines the scope, dependencies, and expected outcomes for the phase.
+   - The prompt references the relevant documentation in `docs/architecture.md`, `docs/code_standard.md`, and `docs/erd.md`.
+   - The prompt does not expand beyond the approved scope.
+
+**3. OpenCode implements the approved scope.**
+   - OpenCode implements only the approved scope as defined in the implementation prompt.
+   - No unrelated features or improvements are added.
+   - If blocking issues are encountered, they are reported rather than worked around.
+
+**4. Produce one comprehensive review-and-fix prompt.**
+   - OpenCode reviews the implementation against the approved decisions and the task description.
+   - Gaps, inconsistencies, and required fixes are identified and fixed.
+   - The review checks that all test requirements from `docs/code_standard.md` Section 8 are met.
+   - Any changes to approved architecture or scope are reported, not silently implemented.
+
+**5. OpenCode reports completed work, test results and outstanding limitations.**
+   - OpenCode reports completed work including: what was implemented, test results (pass/fail), and outstanding limitations or blockers.
+   - Test results are reported honestly; failed tests are not claimed as passed.
+   - Implementation, automated testing, manual verification and deployment verification are distinguished separately.
+
+**6. OpenCode updates documentation and progress tracker.**
+   - Documentation is updated where necessary (if an approved decision changed or new entities/constraints were introduced).
+   - The progress tracker status is updated to reflect the actual state: Not started, Implemented, Tested, or Deployed.
+   - Unresolved matters are recorded without being assumed as approved.
+
+**7. Commit and push completed work.**
+   - All legitimate completed Phase 1 changes are staged and committed with conventional commit messages.
+   - The branch is pushed to the remote repository.
+   - No empty commits or unrelated work is included.
+   - The working tree status is reported.
+
+**8. Move to the next phase only after Definition of Done is satisfied.**
+   - A phase is only complete when the Definition of Done is satisfied (see each phase's definition in `docs/roadmap.md`).
+   - The next phase cannot be started until the current phase's Definition of Done is satisfied.
+   - If the Definition of Done cannot be satisfied, the outstanding issues are documented and reported.
+
+### Additional rules:
+- Testing is required during every phase, not postponed until a later testing phase.
+- Do not claim a test passed unless it was actually executed successfully.
+- Distinguish implementation, automated testing, manual verification and deployment verification.
+- Report blocked tests and environment limitations explicitly.
+- Do not silently change approved architecture or scope.
 ### 7. Database Changes
 
 - **Use Flyway for all database migrations** — follow the naming convention `V<version>__<description>.sql`.
