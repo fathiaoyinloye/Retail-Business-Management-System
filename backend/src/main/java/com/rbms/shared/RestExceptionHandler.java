@@ -72,9 +72,12 @@ public class RestExceptionHandler {
 
     /***
      * C. Bad request: 400
+     * Handle only IllegalArgumentException as a client error.
+     * IllegalStateException is intentionally excluded to preserve the distinction
+     * between invalid client requests and unexpected server-side failures.
      */
-    @ExceptionHandler({IllegalArgumentException.class, IllegalStateException.class})
-    public ResponseEntity<ErrorResponse> handleBadRequest(Exception ex, WebRequest request) {
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> handleBadRequest(IllegalArgumentException ex, WebRequest request) {
         ErrorResponse error = new ErrorResponse(
                 Instant.now().toString(),
                 HttpStatus.BAD_REQUEST.value(),
