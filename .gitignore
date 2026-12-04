@@ -1,0 +1,30 @@
+# Roadmap - local planning, not for commitment
+docs/roadmap.md
+
+# Java build output
+target/
+
+# Node dependencies
+node_modules/
+
+# Frontend build output
+dist/
+
+# Local environment files (but not .env.example)
+*.env
+!.env.example
+
+# IDE-generated files
+.idea/
+*.tsproj
+*.code-workspace
+
+# OS generated files
+.DS_Store
+.vscode/
+
+# Local configuration files
+*.local
+
+# Flyway locations
+flyway.conf
