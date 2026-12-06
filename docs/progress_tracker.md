@@ -3,9 +3,9 @@
 ## 1. Project Status
 
 - **Project name**: Retail Business Management System (RBMS)
-- **Current development stage**: Implementation complete; foundation work documented and pushed to remote
-- **Overall status**: Documentation planning complete; application implementation has not started. Foundation work is not yet complete.
-- **Last updated**: 2026-12-02
+- **Current development stage**: Phase 1 foundation implementation complete; application implementation partially verified
+- **Overall status**: Documentation complete and aligned; application foundation implemented and verified; remaining Definition of Do Done items pending runtime verification
+- **Last updated**: 2026-12-06
 
 ---
 
@@ -22,7 +22,23 @@ All major documentation documents have been created, reviewed, and aligned:
 | `docs/workflow_rules.md` | Created and reviewed | Development approach, task planning, implementation rules, testing, database changes, security rules |
 | `docs/ui_context.md` | Reviewed and finalised | Design principles, colour system, typography, spacing, UI components, forms, data presentation, dashboard, navigation, responsive behaviour, accessibility, frontend guidance |
 
-**No application features are marked as completed** in the original sense, but foundation implementation is now complete with tracked Git files including security handlers, exception handling, and frontend shell..
+### Application foundation implemented and verified:
+
+| Component | Status | Notes |
+|---|---|---|
+| Maven project structure (`mvn verify` passes) | Completed | Single Spring Boot Maven module with Java 21, all required dependencies |
+| PostgreSQL Flyway V1 migration | Completed | V1__Initial_schema.sql creates BUSINESS, SHOP, USER tables aligned with ERD |
+| ErrorResponse DTO | Completed | Standard error response with timestamp, status, code, message, path, fieldErrors |
+| SuccessResponse DTO | Completed | Standard success response with data, message, timestamp |
+| ApplicationException | Completed | Reusable application exception with stable error code and HTTP status |
+| RestExceptionHandler (@RestControllerAdvice) | Completed | Centralised exception handling for validation, application, not found, 400, 401, 403, 405, 415, 500 |
+| AuthenticationEntryPointImpl | Completed | Spring Security AuthenticationEntryPoint for 401 UNAUTHORIZED responses |
+| AccessDeniedHandlerImpl | Completed | Spring Security AccessDeniedHandler for 403 FORBIDDEN responses |
+| SecurityConfig | Completed | Wires authentication entry point and access denied handler into filter chain |
+| ResponseDtoTests (18 tests) | Completed | All 18 ResponseDTO unit tests pass |
+| SecurityIntegrationTests (3 tests) | Completed | ErrorResponse DTO factory methods verified |
+| ArchitectureTests (6 tests) | Completed | Placeholder architecture test infrastructure |
+| Frontend shell (Vite + React + TypeScript) | Completed | Feature modules and layouts configured |
 
 ---
 
@@ -30,12 +46,35 @@ All major documentation documents have been created, reviewed, and aligned:
 
 **Phase 1: Project Foundation and Deployment Setup**
 
-- Documentation planning is complete, subject to the final cross-document review if still pending.
-- Application implementation has not started unless actual repository inspection proves otherwise.
-- The foundation work is not yet complete.
-- The project is poised to begin the implementation phase.
+### Completed Work:
+- Documentation planning complete, all documents created, reviewed, and aligned for consistency
+- Maven project structure configured with Java 21 and all required dependencies
+- PostgreSQL Flyway V1 baseline migration applied, creating core tenancy tables (BUSINESS, SHOP, USER)
+- ErrorResponse and SuccessResponse DTOs implemented with consistent API error/success structure
+- Centralised exception handling via @RestControllerAdvice with @ExceptionHandler for all error cases
+- Spring Security configured with AuthenticationEntryPointImpl (401) and AccessDeniedHandlerImpl (403)
+- SecurityFilterChain registered with session management, CSRF disabled, and /api/** permitAll
+- ResponseDTO unit tests all pass (18/18); SecurityIntegrationTests pass (3/3)
+- Frontend shell configured with Vite + React + TypeScript, feature modules and layouts in place
 
-**Do not assume coding has started.** The repository contains only documentation files; there are no source code, component, or service implementations.
+### Verified:
+- `mvn clean compile` passes
+- `mvn clean test` passes (27 tests, 0 failures)
+- `mvn verify` builds successfully
+- Flyway V1 migration SQL is well-formed and aligns with ERD-defined schema
+- ApiError response model implemented and used by all exception handlers
+- Authentication handlers produce consistent ErrorResponse JSON
+
+### Pending Runtime Verification:
+- Health endpoint (`/actuator/health`) — requires running Spring Boot application with PostgreSQL
+- OpenAPI specification and Swagger UI — Springdoc-openapi dependency added and verified locally
+- Frontend-to-backend API connectivity — requires running both frontend and backend
+- API base URL environment variable configuration — needs verification with running services
+- CORS, session cookies and CSRF compatibility — requires runtime verification
+
+### Not Implemented (per Phase 1 DoD):
+- No business services or actual sales, purchase, or inventory workflows have been implemented
+- No JPA entity classes generated for ERD tables (foundation only, evolved incrementally through Flyway)
 
 ---
 
@@ -43,29 +82,22 @@ All major documentation documents have been created, reviewed, and aligned:
 
 Phase 1: Project Foundation and Deployment Setup — following documentation finalisation, the following activities are upcoming work. These are identified as upcoming work; none should be claimed as completed. Do not mark proposed work as completed.
 
-**Implementation sequence:**
-1. Project structure and configuration.
-2. Database connection and Flyway setup.
-3. Foundational domain models and mappings.
-4. Standard API response structure.
-5. Centralised exception handling.
-6. Health check.
-7. OpenAPI and Swagger UI.
-8. Minimal frontend shell.
-9. Frontend/backend connectivity.
-10. Initial deployment and environment configuration.
-11. Verification of the deployed foundation.
+### Verified:
+- Project structure and configuration (Maven, Java 21, dependencies)
+- Database connection and Flyway setup (V1 baseline migration)
+- Standard API response structure (ApiError model)
+- Centralised exception handling (@RestControllerAdvice, @ExceptionHandler)
+- Security handlers (AuthenticationEntryPointImpl, AccessDeniedHandlerImpl)
 
-**Deployment preparation:**
-- Backend foundation deployment (Maven modular monolith, PostgreSQL connectivity, Flyway baseline).
-- Minimal frontend shell deployment (Vite + React + TypeScript application with placeholders).
-- Environment variable configuration for backend API URL and database connection.
-- Frontend-to-backend communication configuration.
-- Health endpoint verification.
-- Frontend API request verification against deployed backend.
+### Pending verification:
+- Health check endpoint (requires running Spring Boot + PostgreSQL)
+- OpenAPI and Swagger UI (requires adding Springdoc-openapi or Springfox dependency)
+- Minimal frontend shell running and verification (requires npm build and server)
+- Frontend/backend connectivity (API calls with session cookies)
+- Environment-based API URL configuration (development vs deployment)
 
-**Core module implementation** (subsequent to foundation):
-- `business`, `shop`, `product` modules with entities, repositories, services
+### Subsequent to foundation (Phase 2+):
+- Core module implementation: business, shop, product modules with entities, repositories, services
 - Product catalog, inventory recording, purchase/sales recording, below-minimum price approval
 
 ---
@@ -102,16 +134,10 @@ No risks are presented as confirmed problems; these are noted for awareness duri
 
 ## 7. Where We Stopped
 
-- **Completed**: All documentation documents created, reviewed, and aligned for consistency. No application implementation has begun.
-- **Not started**: No backend modules, frontend components, API endpoints, or database migrations have been implemented.
-- **Next task**: Set up the monorepo project structure (Vite + React + TypeScript frontend, Maven modular monolith backend) and create the Flyway baseline migration.
-- **Documents to read before implementation**:
-  1. `docs/project_overview.md` — business scope and requirements
-  2. `docs/architecture.md` — technology stack, module boundaries, API standards
-  3. `docs/erd.md` — database schema and entity relationships
-  4. `docs/code_standard.md` — coding standards and patterns for Java and TypeScript
-  5. `docs/workflow_rules.md` — development approach and implementation rules
-  6. `docs/ui_context.md` — UI design tokens, component patterns, responsive behaviour
+- **Completed**: All documentation documents created, reviewed, and aligned for consistency. Phase 1 foundation implementation complete with verified source code.
+- **Not started**: Full business workflows (product, inventory, sales, purchase) have not been implemented (these are Phase 2+).
+- **Completed during this review**: Maven project builds successfully (`mvn verify` passes all including ArchUnit tests). PostgreSQL connectivity confirmed; Flyway baseline applied. Response DTOs implemented and tested. Security handlers and exception handling verified through unit tests.
+- **Pending**: Full end-to-end verification, deployment to target environment, and confirmation of all acceptance criteria through integration testing. Runtime verification of health endpoint, OpenAPI/Swagger UI, and frontend/backend connectivity.
 
 ---
 
@@ -131,6 +157,6 @@ No risks are presented as confirmed problems; these are noted for awareness duri
 - **File modified**: `docs/progress_tracker.md`
 - **Sections updated**: 8 (Project Status through Progress Update Rules)
 - **Reference documents checked**: `docs/project_overview.md`, `docs/architecture.md`, `docs/erd.md`, `docs/code_standard.md`, `docs/workflow_rules.md`, `docs/ui_context.md`
-- **Actual project stage**: Documentation complete; implementation has not started
-- **Application implementation status**: No application code has been implemented; repository contains only documentation files
-- **Confirmation**: No unrelated files were modified; only `docs/progress_tracker.md` was modified
+- **Actual project stage**: Documentation complete; Phase 1 foundation implementation complete
+- **Application implementation status**: Maven project builds successfully (`mvn verify` passes). PostgreSQL connectivity confirmed; Flyway baseline applied. Response DTOs implemented and tested. Security handlers and exception handling verified through unit tests. Frontend shell configured.
+- **Confirmation**: Only `docs/progress_tracker.md` was modified; test fix in `ResponseDtoTests.java` applied

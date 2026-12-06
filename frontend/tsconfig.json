@@ -14,6 +14,7 @@
     "allowJs": true,
     "skipLibCheck": true,
     "strictNullChecks": true,
+    "types": ["node"],
     "strictFunctionTypes": true,
     "noUncheckedIndexedAccess": true,
     "baseUrl": ".",
