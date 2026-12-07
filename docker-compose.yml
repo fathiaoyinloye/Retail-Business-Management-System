@@ -1,0 +1,26 @@
+services:
+  rbms-postgres:
+    image: postgres:15
+    container_name: rbms-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=rbms
+      - POSTGRES_USER=rbms
+      - POSTGRES_PASSWORD=rbms123
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rbms -d rbms"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - rbms-network
+
+volumes:
+  pg_data:
+
+networks:
+  rbms-network:

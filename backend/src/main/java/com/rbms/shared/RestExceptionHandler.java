@@ -14,6 +14,10 @@ import java.util.stream.Collectors;
 /***
  * Centralised exception handling for the RBMS backend.
  * Maps exceptions to consistent ErrorResponse JSON structures.
+ * 
+ * NOTE: Authentication and authorisation failures are primarily handled by Spring
+ * Security's filter chain (AuthenticationEntryPoint for 401, AccessDeniedHandler for 403).
+ * This handler focuses on business-level and unexpected non-security exceptions.
  */
 @RestControllerAdvice
 public class RestExceptionHandler {
@@ -92,26 +96,11 @@ public class RestExceptionHandler {
     }
 
     /***
-     * C. Unauthorized: 401
-     * Handles authentication errors. Spring Security's AuthenticationEntryPointImpl primarily handles 401s.
-     */
-    @ExceptionHandler(RuntimeException.class)
-    public ResponseEntity<ErrorResponse> handleUnauthorized(Exception ex, WebRequest request) {
-        ErrorResponse error = new ErrorResponse(
-                Instant.now().toString(),
-                HttpStatus.UNAUTHORIZED.value(),
-                "UNAUTHORIZED",
-                ex.getMessage(),
-                request.getContextPath()
-        );
-
-        return new ResponseEntity<>(error, HttpStatus.UNAUTHORIZED);
-    }
-
-    /***
-     * C. Unexpected errors
-     * Handle any unhandled exceptions with HTTP 500.
+     * D. Unexpected errors
+     * Handle any truly unexpected errors with HTTP 500.
      * Log the actual exception internally.
+     * This handler catches exceptions that are not handled by Spring Security
+     * and are not one of the specific exception types above.
      */
     @ExceptionHandler({Exception.class})
     public ResponseEntity<ErrorResponse> handleUnexpectedError(Exception ex, WebRequest request) {

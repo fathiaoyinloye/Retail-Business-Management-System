@@ -156,11 +156,11 @@ No risks are presented as confirmed problems; these are noted for awareness duri
 
 ---
 
-## Completion Report
+## 9. Completion Report
 
 - **File modified**: `docs/progress_tracker.md`
-- **Sections updated**: 8 (Project Status through Progress Update Rules)
-- **Reference documents checked**: `docs/project_overview.md`, `docs/architecture.md`, `docs/erd.md`, `docs/code_standard.md`, `docs/workflow_rules.md`, `docs/ui_context.md`
+- **Sections updated**: 9 (Project Status through Completion Report)
+- **Reference documents checked**: `docs/project_overview.md`, `docs/architecture.md`, `docs/erd.md`, `docs/code_standard.md`, `docs/workflow_rules.md`, `docs/ui_context.md`, `docs/roadmap.md`
 - **Actual project stage**: Documentation complete; Phase 1 foundation implementation complete
-- **Application implementation status**: Maven project builds successfully (`mvn verify` passes). PostgreSQL connectivity confirmed; Flyway baseline applied. Response DTOs implemented and tested. Security handlers and exception handling verified through unit tests. Frontend shell configured.
-- **Confirmation**: Only `docs/progress_tracker.md` was modified; test fix in `ResponseDtoTests.java` applied; Flyway migration SQL fixes applied (USER keyword quoting, table creation ordering); RestExceptionHandler recompiled with specific exception types.
+- **Application implementation status**: Maven project builds successfully (`mvn verify` passes). PostgreSQL connectivity confirmed; Flyway baseline applied. Response DTOs implemented and tested. Security handlers and exception handling verified through unit tests. Frontend shell configured. Exception handling corrected (RuntimeException no longer mapped to 401).
+- **Confirmation**: Only `docs/progress_tracker.md`, `backend/src/main/java/com/rbms/shared/RestExceptionHandler.java`, `docker-compose.yml`, and `.env.example` were modified; Flyway migration SQL fixes applied (USER keyword quoting, table creation ordering); exception handler compilation fix applied; Docker environment setup completed (postgres:15 image reused, rbms-postgres container on port 5433 with rbms/rbms123 credentials).
