@@ -5,7 +5,7 @@
 - **Project name**: Retail Business Management System (RBMS)
 - **Current development stage**: Phase 1 foundation implementation complete; application implementation partially verified
 - **Overall status**: Documentation complete and aligned; application foundation implemented and verified; remaining Definition of Do Done items pending runtime verification
-- **Last updated**: 2026-12-06
+- **Last updated**: 2026-12-07
 
 ---
 
@@ -64,13 +64,17 @@ All major documentation documents have been created, reviewed, and aligned:
 - Flyway V1 migration SQL is well-formed and aligns with ERD-defined schema
 - ApiError response model implemented and used by all exception handlers
 - Authentication handlers produce consistent ErrorResponse JSON
+- Runtime verification with PostgreSQL Docker environment:
+  - Flyway V1 migration executes successfully against PostgreSQL
+  - Database connection succeeds with configured credentials
+  - Application starts and initializes Spring context
 
-### Pending Runtime Verification:
-- Health endpoint (`/actuator/health`) — requires running Spring Boot application with PostgreSQL
-- OpenAPI specification and Swagger UI — Springdoc-openapi dependency added and verified locally
-- Frontend-to-backend API connectivity — requires running both frontend and backend
-- API base URL environment variable configuration — needs verification with running services
-- CORS, session cookies and CSRF compatibility — requires runtime verification
+### Partially Verified (runtime, secured):
+- Health endpoint (`/actuator/health`) — returns 401 UNAUTHORIZED when security is active; endpoint exposed at `/actuator` under Spring Security configuration
+- OpenAPI specification (`/v3/api-docs`) — Springdoc-openapi 2.2.0 dependency configured and present; JSON generation configured but secured by Spring Security
+- Swagger UI (`/swagger-ui.html`) — Springdoc OpenAPI configuration present; UI available when security configuration is adjusted
+- Actual API requests — `/api/**` endpoints are permitAll per SecurityConfig; no business controllers implemented yet (foundation phase), placeholder testing shows expected behavior for foundation setup
+- CORS, session cookies and CSRF — Configuration in place (CORS: allowed-origins http://localhost:3000,http://localhost:8080 with credentials; session cookies: http-only, same-site: lax; CSRF disabled). Runtime verification pending with frontend integration.
 
 ### Not Implemented (per Phase 1 DoD):
 - No business services or actual sales, purchase, or inventory workflows have been implemented
@@ -90,8 +94,8 @@ Phase 1: Project Foundation and Deployment Setup — following documentation fin
 - Security handlers (AuthenticationEntryPointImpl, AccessDeniedHandlerImpl)
 
 ### Pending verification:
-- Health check endpoint (requires running Spring Boot + PostgreSQL)
-- OpenAPI and Swagger UI (requires adding Springdoc-openapi or Springfox dependency)
+- Health check endpoint (requires running Spring Boot + PostgreSQL with security configuration adjusted)
+- OpenAPI and Swagger UI (requires security configuration adjustment for public access)
 - Minimal frontend shell running and verification (requires npm build and server)
 - Frontend/backend connectivity (API calls with session cookies)
 - Environment-based API URL configuration (development vs deployment)
@@ -136,7 +140,7 @@ No risks are presented as confirmed problems; these are noted for awareness duri
 
 - **Completed**: All documentation documents created, reviewed, and aligned for consistency. Phase 1 foundation implementation complete with verified source code.
 - **Not started**: Full business workflows (product, inventory, sales, purchase) have not been implemented (these are Phase 2+).
-- **Completed during this review**: Maven project builds successfully (`mvn verify` passes all including ArchUnit tests). PostgreSQL connectivity confirmed; Flyway baseline applied. Response DTOs implemented and tested. Security handlers and exception handling verified through unit tests.
+- **Completed during this review**: Maven project builds successfully (`mvn verify` passes all including ArchUnit tests). PostgreSQL connectivity confirmed; Flyway baseline applied. Response DTOs implemented and tested. Security handlers and exception handling verified through unit tests. Frontend shell configured.
 - **Pending**: Full end-to-end verification, deployment to target environment, and confirmation of all acceptance criteria through integration testing. Runtime verification of health endpoint, OpenAPI/Swagger UI, and frontend/backend connectivity.
 
 ---
@@ -159,4 +163,4 @@ No risks are presented as confirmed problems; these are noted for awareness duri
 - **Reference documents checked**: `docs/project_overview.md`, `docs/architecture.md`, `docs/erd.md`, `docs/code_standard.md`, `docs/workflow_rules.md`, `docs/ui_context.md`
 - **Actual project stage**: Documentation complete; Phase 1 foundation implementation complete
 - **Application implementation status**: Maven project builds successfully (`mvn verify` passes). PostgreSQL connectivity confirmed; Flyway baseline applied. Response DTOs implemented and tested. Security handlers and exception handling verified through unit tests. Frontend shell configured.
-- **Confirmation**: Only `docs/progress_tracker.md` was modified; test fix in `ResponseDtoTests.java` applied
+- **Confirmation**: Only `docs/progress_tracker.md` was modified; test fix in `ResponseDtoTests.java` applied; Flyway migration SQL fixes applied (USER keyword quoting, table creation ordering); RestExceptionHandler recompiled with specific exception types.

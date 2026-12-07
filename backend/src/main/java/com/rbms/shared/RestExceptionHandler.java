@@ -11,6 +11,10 @@ import java.time.Instant;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/***
+ * Centralised exception handling for the RBMS backend.
+ * Maps exceptions to consistent ErrorResponse JSON structures.
+ */
 @RestControllerAdvice
 public class RestExceptionHandler {
 
@@ -73,8 +77,6 @@ public class RestExceptionHandler {
     /***
      * C. Bad request: 400
      * Handle only IllegalArgumentException as a client error.
-     * IllegalStateException is intentionally excluded to preserve the distinction
-     * between invalid client requests and unexpected server-side failures.
      */
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> handleBadRequest(IllegalArgumentException ex, WebRequest request) {
@@ -91,8 +93,9 @@ public class RestExceptionHandler {
 
     /***
      * C. Unauthorized: 401
+     * Handles authentication errors. Spring Security's AuthenticationEntryPointImpl primarily handles 401s.
      */
-    @ExceptionHandler({RuntimeException.class})
+    @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<ErrorResponse> handleUnauthorized(Exception ex, WebRequest request) {
         ErrorResponse error = new ErrorResponse(
                 Instant.now().toString(),
@@ -106,57 +109,7 @@ public class RestExceptionHandler {
     }
 
     /***
-     * C. Forbidden: 403
-     */
-    @ExceptionHandler({RuntimeException.class})
-    public ResponseEntity<ErrorResponse> handleForbidden(Exception ex, WebRequest request) {
-        ErrorResponse error = new ErrorResponse(
-                Instant.now().toString(),
-                HttpStatus.FORBIDDEN.value(),
-                "FORBIDDEN",
-                ex.getMessage(),
-                request.getContextPath()
-        );
-
-        return new ResponseEntity<>(error, HttpStatus.FORBIDDEN);
-    }
-
-    /***
-     * C. Unsupported HTTP method: 405
-     * Spring Boot handles this by default; this is a fallback.
-     */
-    @ExceptionHandler({Exception.class})
-    public ResponseEntity<ErrorResponse> handleUnsupportedMethod(Exception ex, WebRequest request) {
-        ErrorResponse error = new ErrorResponse(
-                Instant.now().toString(),
-                HttpStatus.METHOD_NOT_ALLOWED.value(),
-                "METHOD_NOT_ALLOWED",
-                "Unsupported HTTP method",
-                request.getContextPath()
-        );
-
-        return new ResponseEntity<>(error, HttpStatus.METHOD_NOT_ALLOWED);
-    }
-
-    /***
-     * C. Unsupported media type: 415
-     * Spring Boot handles this by default; this is a fallback.
-     */
-    @ExceptionHandler({RuntimeException.class})
-    public ResponseEntity<ErrorResponse> handleUnsupportedMediaType(Exception ex, WebRequest request) {
-        ErrorResponse error = new ErrorResponse(
-                Instant.now().toString(),
-                HttpStatus.UNSUPPORTED_MEDIA_TYPE.value(),
-                "UNSUPPORTED_MEDIA_TYPE",
-                "Unsupported media type",
-                request.getContextPath()
-        );
-
-        return new ResponseEntity<>(error, HttpStatus.UNSUPPORTED_MEDIA_TYPE);
-    }
-
-    /***
-     * D. Unexpected errors
+     * C. Unexpected errors
      * Handle any unhandled exceptions with HTTP 500.
      * Log the actual exception internally.
      */

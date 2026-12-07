@@ -5,9 +5,9 @@ spring:
   application:
     name: rbf-backend
   datasource:
-    url: jdbc:postgresql://localhost:5432/postgres
-    username: postgres
-    password: ""
+    url: jdbc:postgresql://localhost:5433/rbms
+    username: rbms
+    password: rbms123
     hikari:
       maximum-pool-size: 10
   jpa:
