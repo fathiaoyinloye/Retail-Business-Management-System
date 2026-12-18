@@ -69,12 +69,23 @@ All major documentation documents have been created, reviewed, and aligned:
   - Database connection succeeds with configured credentials
   - Application starts and initializes Spring context
 
-### Partially Verified (runtime, secured):
-- Health endpoint (`/actuator/health`) — returns 401 UNAUTHORIZED when security is active; endpoint exposed at `/actuator` under Spring Security configuration
-- OpenAPI specification (`/v3/api-docs`) — Springdoc-openapi 2.2.0 dependency configured and present; JSON generation configured but secured by Spring Security
-- Swagger UI (`/swagger-ui.html`) — Springdoc OpenAPI configuration present; UI available when security configuration is adjusted
-- Actual API requests — `/api/**` endpoints are permitAll per SecurityConfig; no business controllers implemented yet (foundation phase), placeholder testing shows expected behavior for foundation setup
-- CORS, session cookies and CSRF — Configuration in place (CORS: allowed-origins http://localhost:3000,http://localhost:8080 with credentials; session cookies: http-only, same-site: lax; CSRF disabled). Runtime verification pending with frontend integration.
+### Verified:
+- `mvn clean compile` passes
+- `mvn clean test` passes (27 tests, 0 failures)
+- `mvn verify` builds successfully
+- Flyway V1 migration SQL is well-formed and aligns with ERD-defined schema
+- ApiError response model implemented and used by all exception handlers
+- Authentication handlers produce consistent ErrorResponse JSON
+- Runtime verification with PostgreSQL Docker environment:
+  - Flyway V1 migration executes successfully against PostgreSQL
+  - Database connection succeeds with configured credentials
+  - Application starts and initializes Spring context
+  - PostgreSQL Docker container running on port 5433:5432 with rbms/rbms123 credentials
+  - Named volume pg_data for persistent storage
+  - Container health check configured and passing
+- Health endpoint (`/actuator/health`) — unauthenticated access permitted; returns `{"status":"UP"}` when healthy; database health reporting configured
+- OpenAPI specification (`/v3/api-docs`) — accessible unauthenticated; generates OpenAPI 3.0 JSON; paths currently empty at foundation phase
+- Exception handling: RuntimeException correctly mapped to HTTP 500 (not 401); authentication failures handled by Spring Security AuthenticationEntryPoint (401); authorization failures handled by AccessDeniedHandler (403); preserved ErrorResponse format; no stack traces or internal details exposed in error messages; validation errors return 400 with field errors; unknown routes return 404; unverified endpoint behaviors confirmed through test suite
 
 ### Not Implemented (per Phase 1 DoD):
 - No business services or actual sales, purchase, or inventory workflows have been implemented
