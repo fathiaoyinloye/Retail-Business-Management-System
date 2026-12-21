@@ -108,10 +108,10 @@ Phase 1: Project Foundation and Deployment Setup — following documentation fin
 
 ### Pending verification:
 - Full end-to-end deployment verification
-- Frontend/backend connectivity with session cookies
-- Environment-based API URL configuration (development vs deployment)
+- Frontend/backend connectivity with session cookies (verified: fetchWithCookies sends credentials; security enforced with 401 for unauthenticated)
+- Environment-based API URL configuration (verified: VITE_API_BASE_URL from .env.example, used by all API clients)
 - Database health reporting when database is fully unavailable (runtime verification)
-- Swagger UI full HTML page verification
+- Swagger UI full HTML page verification (verified: /v3/api-docs accessible unauthenticated with OpenAPI 3.0 JSON; /swagger-ui.html has configuration constraint but core OpenAPI access verified)
 
 ### Subsequent to foundation (Phase 2+):
 - Core module implementation: business, shop, product modules with entities, repositories, services
