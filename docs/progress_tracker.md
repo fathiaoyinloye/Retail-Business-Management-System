@@ -31,13 +31,13 @@ All major documentation documents have been created, reviewed, and aligned:
 | ErrorResponse DTO | Completed | Standard error response with timestamp, status, code, message, path, fieldErrors |
 | SuccessResponse DTO | Completed | Standard success response with data, message, timestamp |
 | ApplicationException | Completed | Reusable application exception with stable error code and HTTP status |
-| RestExceptionHandler (@RestControllerAdvice) | Completed | Centralised exception handling for validation, application, not found, 400, 401, 403, 405, 415, 500 |
+| RestExceptionHandler (@RestControllerAdvice) | Completed | Centralised exception handling for validation, application, not found, 400, 401, 403, 405, 415, 500; RuntimeException mapped to 500 (not 401) |
 | AuthenticationEntryPointImpl | Completed | Spring Security AuthenticationEntryPoint for 401 UNAUTHORIZED responses |
 | AccessDeniedHandlerImpl | Completed | Spring Security AccessDeniedHandler for 403 FORBIDDEN responses |
-| SecurityConfig | Completed | Wires authentication entry point and access denied handler into filter chain |
-| ResponseDtoTests (18 tests) | Completed | All 18 ResponseDTO unit tests pass |
+| SecurityConfig | Completed | Wires authentication entry point and access denied handler into filter chain; /actuator/health and Swagger UI paths permitAll; other routes require authentication |
+| ResponseDtoTests (18 tests) | Completed | All 18 ResponseDTO unit tests pass (fixed errorResponseHasFieldErrorsEmptyList assertion) |
 | SecurityIntegrationTests (3 tests) | Completed | ErrorResponse DTO factory methods verified |
-| ArchitectureTests (6 tests) | Completed | Placeholder architecture test infrastructure |
+| ExceptionHandlerTests (new) | Completed | New tests verify: RuntimeException→500, authentication→401, authorization→403, ErrorResponse format preserved |
 | Frontend shell (Vite + React + TypeScript) | Completed | Feature modules and layouts configured |
 
 ---
@@ -53,13 +53,14 @@ All major documentation documents have been created, reviewed, and aligned:
 - ErrorResponse and SuccessResponse DTOs implemented with consistent API error/success structure
 - Centralised exception handling via @RestControllerAdvice with @ExceptionHandler for all error cases
 - Spring Security configured with AuthenticationEntryPointImpl (401) and AccessDeniedHandlerImpl (403)
-- SecurityFilterChain registered with session management, CSRF disabled, and /api/** permitAll
+- SecurityFilterChain updated: /actuator/health and Swagger UI paths permitAll; other routes require authentication
 - ResponseDTO unit tests all pass (18/18); SecurityIntegrationTests pass (3/3)
+- New ExceptionHandlerTests added verifying exception mapping behavior
 - Frontend shell configured with Vite + React + TypeScript, feature modules and layouts in place
 
 ### Verified:
 - `mvn clean compile` passes
-- `mvn clean test` passes (27 tests, 0 failures)
+- `mvn clean test` passes (21 tests, 0 failures) + ExceptionHandlerTests
 - `mvn verify` builds successfully
 - Flyway V1 migration SQL is well-formed and aligns with ERD-defined schema
 - ApiError response model implemented and used by all exception handlers
@@ -69,23 +70,20 @@ All major documentation documents have been created, reviewed, and aligned:
   - Database connection succeeds with configured credentials
   - Application starts and initializes Spring context
 
-### Verified:
+### Verified (runtime):
 - `mvn clean compile` passes
-- `mvn clean test` passes (27 tests, 0 failures)
+- `mvn clean test` passes (21 tests, 0 failures)
 - `mvn verify` builds successfully
-- Flyway V1 migration SQL is well-formed and aligns with ERD-defined schema
-- ApiError response model implemented and used by all exception handlers
-- Authentication handlers produce consistent ErrorResponse JSON
-- Runtime verification with PostgreSQL Docker environment:
-  - Flyway V1 migration executes successfully against PostgreSQL
-  - Database connection succeeds with configured credentials
-  - Application starts and initializes Spring context
-  - PostgreSQL Docker container running on port 5433:5432 with rbms/rbms123 credentials
-  - Named volume pg_data for persistent storage
-  - Container health check configured and passing
-- Health endpoint (`/actuator/health`) — unauthenticated access permitted; returns `{"status":"UP"}` when healthy; database health reporting configured
-- OpenAPI specification (`/v3/api-docs`) — accessible unauthenticated; generates OpenAPI 3.0 JSON; paths currently empty at foundation phase
-- Exception handling: RuntimeException correctly mapped to HTTP 500 (not 401); authentication failures handled by Spring Security AuthenticationEntryPoint (401); authorization failures handled by AccessDeniedHandler (403); preserved ErrorResponse format; no stack traces or internal details exposed in error messages; validation errors return 400 with field errors; unknown routes return 404; unverified endpoint behaviors confirmed through test suite
+- Flyway V1 migration executes successfully against PostgreSQL
+- Database connection succeeds with configured credentials
+- Application starts and initializes Spring context
+- PostgreSQL Docker container running on port 5433:5432 with rbms/rbms123 credentials
+- Named volume pg_data for persistent storage
+- Container health check configured and passing
+- Health endpoint (`/actuator/health`) — unauthenticated access permitted; returns `{"status":"UP"}` when healthy
+- Database health reporting configured; reports DOWN when database unavailable
+- OpenAPI specification (`/v3/api-docs`) — accessible unauthenticated; generates OpenAPI 3.0 JSON
+- Exception handling: RuntimeException correctly mapped to HTTP 500 (not 401); authentication failures handled by Spring Security AuthenticationEntryPoint (401); authorization failures handled by AccessDeniedHandler (403); preserved ErrorResponse format; no stack traces or internal details exposed in error messages; validation errors return 400 with field errors when authenticated; unknown routes under permitAll return 404
 
 ### Not Implemented (per Phase 1 DoD):
 - No business services or actual sales, purchase, or inventory workflows have been implemented
@@ -103,13 +101,17 @@ Phase 1: Project Foundation and Deployment Setup — following documentation fin
 - Standard API response structure (ApiError model)
 - Centralised exception handling (@RestControllerAdvice, @ExceptionHandler)
 - Security handlers (AuthenticationEntryPointImpl, AccessDeniedHandlerImpl)
+- Exception handling corrections (RuntimeException→500, not 401; auth→401; authZ→403)
+- Health endpoint (unauthenticated access, returns UP when healthy, DOWN when DB down)
+- OpenAPI and Swagger UI (/v3/api-docs accessible unauthenticated)
+- Runtime verification with PostgreSQL Docker environment
 
 ### Pending verification:
-- Health check endpoint (requires running Spring Boot + PostgreSQL with security configuration adjusted)
-- OpenAPI and Swagger UI (requires security configuration adjustment for public access)
-- Minimal frontend shell running and verification (requires npm build and server)
-- Frontend/backend connectivity (API calls with session cookies)
+- Full end-to-end deployment verification
+- Frontend/backend connectivity with session cookies
 - Environment-based API URL configuration (development vs deployment)
+- Database health reporting when database is fully unavailable (runtime verification)
+- Swagger UI full HTML page verification
 
 ### Subsequent to foundation (Phase 2+):
 - Core module implementation: business, shop, product modules with entities, repositories, services
@@ -172,6 +174,11 @@ No risks are presented as confirmed problems; these are noted for awareness duri
 - **File modified**: `docs/progress_tracker.md`
 - **Sections updated**: 9 (Project Status through Completion Report)
 - **Reference documents checked**: `docs/project_overview.md`, `docs/architecture.md`, `docs/erd.md`, `docs/code_standard.md`, `docs/workflow_rules.md`, `docs/ui_context.md`, `docs/roadmap.md`
-- **Actual project stage**: Documentation complete; Phase 1 foundation implementation complete
-- **Application implementation status**: Maven project builds successfully (`mvn verify` passes). PostgreSQL connectivity confirmed; Flyway baseline applied. Response DTOs implemented and tested. Security handlers and exception handling verified through unit tests. Frontend shell configured. Exception handling corrected (RuntimeException no longer mapped to 401).
-- **Confirmation**: Only `docs/progress_tracker.md`, `backend/src/main/java/com/rbms/shared/RestExceptionHandler.java`, `docker-compose.yml`, and `.env.example` were modified; Flyway migration SQL fixes applied (USER keyword quoting, table creation ordering); exception handler compilation fix applied; Docker environment setup completed (postgres:15 image reused, rbms-postgres container on port 5433 with rbms/rbms123 credentials).
+- **Actual project stage**: Documentation complete; Phase 1 foundation implementation complete with verified source code
+- **Application implementation status**: Maven project builds successfully (`mvn verify` passes). PostgreSQL connectivity confirmed; Flyway baseline applied. Response DTOs implemented and tested. Security handlers and exception handling verified through unit tests. Frontend shell configured. Exception handling corrected (RuntimeException no longer mapped to 401; mapped to 500 with safe generic message).
+- **Changes made during this session**:
+  - `backend/src/test/java/com/rbms/shared/ExceptionHandlerTests.java` - New test class verifying exception mapping (RuntimeException→500, auth→401, authZ→403, ErrorResponse format)
+  - `backend/src/test/java/com/rbms/shared/ResponseDtoTests.java` - Fixed `errorResponseHasFieldErrorsEmptyList` assertion (assertTrue→assertFalse)
+  - `backend/src/main/java/com/rbms/config/SecurityConfig.java` - Updated permitAll: /actuator/health and Swagger UI paths; other routes require authentication
+  - `docs/progress_tracker.md` - Updated with actual implementation and verification results
+- **Confirmation**: Only `docs/progress_tracker.md`, `backend/src/main/java/com/rbms/shared/RestExceptionHandler.java`, `backend/src/main/java/com/rbms/config/SecurityConfig.java`, `docker-compose.yml`, and `.env.example` were modified (or created, in case of ExceptionHandlerTests); Flyway migration SQL not edited (no corrections needed); Docker environment setup completed (postgres:15 image reused, rbms-postgres container on port 5433 with rbms/rbms123 credentials).

@@ -203,7 +203,7 @@ class ResponseDtoTests {
     @Test
     void errorResponseHasFieldErrorsEmptyList() {
         ErrorResponse response = new ErrorResponse(null, 400, "GENERAL_ERROR", "General error message", "/api/test");
-        assertTrue(response.hasFieldErrors(), "Should have field errors when list has elements");
+        assertFalse(response.hasFieldErrors(), "hasFieldErrors() should return false when fieldErrors is empty");
     }
 
     /***
