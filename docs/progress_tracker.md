@@ -111,7 +111,7 @@ Phase 1: Project Foundation and Deployment Setup — following documentation fin
 - Frontend/backend connectivity with session cookies (verified: fetchWithCookies sends credentials; security enforced with 401 for unauthenticated)
 - Environment-based API URL configuration (verified: VITE_API_BASE_URL from .env.example, used by all API clients)
 - Database health reporting when database is fully unavailable (runtime verification)
-- Swagger UI full HTML page verification (verified: /v3/api-docs accessible unauthenticated with OpenAPI 3.0 JSON; /swagger-ui.html has configuration constraint but core OpenAPI access verified)
+- Swagger UI full HTML page verification: /swagger-ui.html now loads successfully (302 redirect to /swagger-ui/index.html, which serves the full Swagger UI page with CSS/JS resources); /v3/api-docs accessible unauthenticated with OpenAPI 3.0 JSON. The resource-loading issue was fixed by adding the springdoc-openapi-starter-webmvc-ui dependency.
 
 ### Subsequent to foundation (Phase 2+):
 - Core module implementation: business, shop, product modules with entities, repositories, services
@@ -122,6 +122,12 @@ Phase 1: Project Foundation and Deployment Setup — following documentation fin
 ## 5. Outstanding Decisions (Genuinely Unresolved)
 
 The following decisions remain open and require resolution during detailed design or early implementation:
+
+### Phase 1 deferrals vs ERD-approved model
+- **SHOP_LOGIN_ACCOUNT**: Present in the approved ERD model (full table definition with unique constraint on shop_id, in "Scope (included)" section) but deferred to V2+ in Phase 1 V1 migration (which only creates BUSINESS, SHOP, USER). This is an intentional incremental migration gap, not an inconsistency with approved decisions.
+- **SHOP_USER**: Present in the approved ERD model (full table definition with FK to USER and SHOP, in "Scope (included)" section) but deferred to V2+ in Phase 1 V1 migration. Same incremental migration rationale.
+
+The ERD is the authoritative domain model; Phase 1 deferrals are by design per the documented incremental migration strategy. No approved domain decisions have been changed.
 
 | Decision | Status | Reference |
 |---|---|---|
