@@ -172,9 +172,13 @@
                 <configuration>
                     <mainClass>com.rbms.RbmsApplication</mainClass>
                 </configuration>
-                <repackageGoals>
-                    <repackageGoal>jar</repackageGoal>
-                </repackageGoals>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
 
             <!-- Maven JAR Plugin - ensures correct Main-Class for java -jar -->
