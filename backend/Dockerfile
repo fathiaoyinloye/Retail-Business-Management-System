@@ -19,7 +19,7 @@ WORKDIR /app
 COPY pom.xml .
 
 # Download dependencies without running tests (fast cache layer)
-RUN mvn dependency:go-offline -q 2>/dev/null || true
+RUN mvn dependency:go-offline
 
 # Copy the entire source tree
 COPY src ./src
@@ -27,7 +27,8 @@ COPY src ./src
 # Compile and package the Spring Boot application JAR.
 # Spring Boot 3.2.2 with proper configuration creates a JAR with launcher support.
 # -DskipTests so the runtime image does not need test dependencies
-RUN mvn package -DskipTests -q 2>/dev/null || true
+# Error output is visible so build failures are not silently hidden
+RUN mvn package -DskipTests
 
 # ---- RUNTIME STAGE ----
 # Use lightweight Java 21 JRE runtime image (no Maven, no source code, no build tools)
