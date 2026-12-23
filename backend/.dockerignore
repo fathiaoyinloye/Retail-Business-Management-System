@@ -9,7 +9,7 @@
 *.war
 *.tar.gz
 
-# Source code and logs (only what's needed for build is in pom.xml/.mvn)
+# Source code and logs (only pom.xml and .mvn are needed for build; JAR is produced in build stage)
 **/src/**
 **/mvnw
 **.mvn/
