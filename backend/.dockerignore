@@ -9,8 +9,7 @@
 *.war
 *.tar.gz
 
-# Source code and logs (only pom.xml and .mvn are needed for build; JAR is produced in build stage)
-**/src/**
+# Source code (Dockerfile copies src/ into build stage; needed for Maven compilation)
 **/mvnw
 **.mvn/
 
