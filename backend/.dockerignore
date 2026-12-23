@@ -1,0 +1,46 @@
+# =================================================================================================
+# RBMS Backend .dockerignore
+# Prevents unnecessary files and secrets from entering the Docker build context.
+# =================================================================================================
+
+# Maven target and wrapper
+.target
+*.jar
+*.war
+*.tar.gz
+
+# Source code and logs (only what's needed for build is in pom.xml/.mvn)
+**/src/**
+**/mvnw
+**.mvn/
+
+# Local environment and credentials (never commit these)
+.env
+*.env
+*.yml
+*.yaml
+
+# IDE and system files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Database and runtime data
+pg_data/
+*.db
+*.sqlite
+
+# Docker/cache artifacts
+.dockerignore
+
+# Git and version control
+.git/
+.gitignore
+
+# Operating system specific
+DS_Store
+Thumbs.db
+
+#=================================================================================================
