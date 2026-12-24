@@ -1,4 +1,4 @@
-export declare const fetchUsers: () => Promise<never[]>;
-export declare const login: (credentials: any) => Promise<{}>;
-export declare const logout: () => Promise<void>;
+export declare const fetchUsers: () => Promise<any>;
+export declare const login: (credentials: any) => Promise<any>;
+export declare const logout: () => Promise<any>;
 //# sourceMappingURL=api.d.ts.map

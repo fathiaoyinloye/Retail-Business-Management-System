@@ -1,15 +1,15 @@
 import { fetchWithCookies } from '@/utils/fetchWithCookies';
 
-// API base URL from environment variable (process.env for TypeScript compatibility)
-// Falls back to localhost if not set
-const API_BASE_URL = (process.env.VITE_API_BASE_URL as string) || 'http://localhost:8080';
+// API calls use relative /api/... paths for production compatibility.
+// The browser resolves these against the same origin as the frontend.
+// VITE_API_BASE_URL is no longer prepended to API paths.
 
 // API client functions for product module endpoints
 export const fetchProducts = () =>
-  fetchWithCookies(`${API_BASE_URL}/api/products`).then(r => r.json());
+  fetchWithCookies(`/api/products`).then(r => r.json());
 
 export const createProduct = (name: string, shopId: number) =>
-  fetchWithCookies(`${API_BASE_URL}/api/products`, {
+  fetchWithCookies(`/api/products`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, shopId }),

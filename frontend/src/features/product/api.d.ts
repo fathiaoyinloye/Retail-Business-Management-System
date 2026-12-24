@@ -1,4 +1,3 @@
-export declare const fetchProducts: (businessId?: number) => Promise<never[]>;
-export declare const createProduct: (name: string, businessId: number) => Promise<{}>;
-export declare const fetchProductVariations: (productId: number) => Promise<never[]>;
+export declare const fetchProducts: () => Promise<any>;
+export declare const createProduct: (name: string, shopId: number) => Promise<any>;
 //# sourceMappingURL=api.d.ts.map

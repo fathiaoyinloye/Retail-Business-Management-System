@@ -1,19 +1,19 @@
 import { fetchWithCookies } from '@/utils/fetchWithCookies';
 
-// API base URL from environment variable (process.env for TypeScript compatibility)
-// Falls back to localhost if not set
-const API_BASE_URL = (process.env.VITE_API_BASE_URL as string) || 'http://localhost:8080';
+// API calls use relative /api/... paths for production compatibility.
+// The browser resolves these against the same origin as the frontend.
+// VITE_API_BASE_URL is no longer prepended to API paths.
 
 // API client functions for identity module endpoints
-export const fetchUsers = () => fetchWithCookies(`${API_BASE_URL}/api/users`).then(r => r.json());
+export const fetchUsers = () => fetchWithCookies(`/api/users`).then(r => r.json());
 
 export const login = (credentials: any) =>
-  fetchWithCookies(`${API_BASE_URL}/api/auth/login`, {
+  fetchWithCookies(`/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(credentials),
   }).then(r => r.json());
 
-export const logout = () => fetchWithCookies(`${API_BASE_URL}/api/auth/logout`, {
+export const logout = () => fetchWithCookies(`/api/auth/logout`, {
   method: 'POST',
 }).then(r => r.json());

@@ -1,5 +1,12 @@
+import { fetchWithCookies } from '@/utils/fetchWithCookies';
+// API calls use relative /api/... paths for production compatibility.
+// The browser resolves these against the same origin as the frontend.
+// VITE_API_BASE_URL is no longer prepended to API paths.
 // API client functions for shop module endpoints
-// TODO: Implement API calls when backend endpoints are available
-export const fetchShops = (businessId) => Promise.resolve([]);
-export const createShop = (name, businessId) => Promise.resolve({});
+export const fetchShops = (businessId) => fetchWithCookies(`/api/shops${businessId !== undefined ? `?businessId=${businessId}` : ''}`).then(r => r.json());
+export const createShop = (name, businessId) => fetchWithCookies(`/api/shops`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, businessId }),
+}).then(r => r.json());
 //# sourceMappingURL=api.js.map
