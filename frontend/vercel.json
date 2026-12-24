@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "MY-BACKEND-URL/api/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
