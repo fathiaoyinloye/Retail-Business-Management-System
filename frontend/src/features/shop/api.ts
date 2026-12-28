@@ -16,3 +16,22 @@ export const createShop = (name: string, businessId: number) =>
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, businessId }),
   }).then(r => r.json());
+
+export const fetchShopPricing = (shopId: number) =>
+  fetchWithCookies(`/api/shop-variation-pricing/shop/${shopId}`).then(
+    r => r.json()
+  );
+
+export const assignShopPricing = (
+  shopId: number,
+  businessId: number,
+  productId: number,
+  variationId: number,
+  costPrice: number,
+  minSellingPrice: number
+) =>
+  fetchWithCookies(`/api/shop-variation-pricing`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ shopId, businessId, productId, variationId, costPrice, minSellingPrice }),
+  }).then(r => r.json());

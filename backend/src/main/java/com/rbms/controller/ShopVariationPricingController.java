@@ -5,6 +5,7 @@ import com.rbms.entity.User;
 import com.rbms.service.ShopVariationPricingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,6 +23,7 @@ public class ShopVariationPricingController {
      *  Creates or updates the cost price and minimum selling price for a shop's variation.
      *  Only the business owner can assign pricing.
      */
+    @PreAuthorize("hasRole('BUSINESS_OWNER')")
     @PostMapping
     @Transactional
     public ShopVariationPricingDto assignPricing(@RequestParam Integer shopId,

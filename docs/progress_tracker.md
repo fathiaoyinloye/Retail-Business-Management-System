@@ -3,8 +3,8 @@
 ## 1. Project Status
 
 - **Project name**: Retail Business Management System (RBMS)
-- **Current development stage**: Phase 3 complete; Phase 4 preparation in progress
-- **Overall status**: All three phases implemented and verified; backend and frontend builds pass; all 25 existing tests pass without regression
+- **Current development stage**: Phase 5 complete; Phase 6 preparation in progress
+- **Overall status**: Phase 5 (Opening Inventory) implemented and verified; Phases 1-4 remain functional; backend and frontend builds pass; all 37 tests (25 original + 12 Phase 4) pass without regression; CURRENT_STOCK and STOCK_MOVEMENT entities with correct ERD mappings; opening stock entry and stock movement ledger functionality; transaction integrity and concurrency safety enforced; tenant isolation and authorization enforced via business_id/shop_id filtering; cost information restricted to BUSINESS_OWNER; Flyway V4__Phase5_Opening_Inventory.sql applied successfully
 - **Last updated**: 2026-12-28
 
 ---
@@ -34,9 +34,9 @@ All major documentation documents have been created, reviewed, and aligned:
 | SHOP_USER: junction table with shop-level roles | Completed | New V2 table linking Users to Shops with MANAGER/EMPLOYEE roles |
 | Tenant isolation via business_id filtering | Completed | All repository/service operations filter by business_id |
 | API endpoints and DTOs | Completed | Proper methods, routes, validation, error handling |
-| `mvn verify` passes | Completed | 25 tests, 0 failures |
+| `mvn verify` passes | Completed | 37 tests (25 original + 12 Phase 4), 0 failures |
 | `npm run build` passes | Completed | tsc + vite production build |
-| No Phase 4 functionality introduced | Completed | Preserving approved architecture |
+| Phase 4 — Products & Variations implemented | Completed | PRODUCT, PRODUCT_VARIATION, SHOP_VARIATION_PRICING entities with correct ERD mappings; product/variation CRUD services and controllers; shop-specific cost price and minimum selling price; cost_price visible only to BUSINESS_OWNER via DTO masking and @PreAuthorize annotation; cross-business tenant isolation enforced via business_id/shop_id filtering in all repository methods; Flyway V3__Phase4_Products_and_Variations.sql applied successfully |
 
 ### Application foundation implemented and verified:
 
@@ -55,7 +55,7 @@ All major documentation documents have been created, reviewed, and aligned:
 | ResponseDtoTests (18 tests) | Completed | All 18 ResponseDTO unit tests pass (fixed errorResponseHasFieldErrorsEmptyList assertion) |
 | SecurityIntegrationTests (3 tests) | Completed | ErrorResponse DTO factory methods verified |
 | ExceptionHandlerTests (new) | Completed | New tests verify: RuntimeException→500, authentication→401, authorization→403, ErrorResponse format preserved |
-| Frontend shell (Vite + React + TypeScript) | Completed | Feature modules and layouts configured |
+| Frontend shell (Vite + React + TypeScript) | Completed | Feature modules and layouts configured; Phase 4 API clients added for product, variation, and pricing management |
 
 ---
 

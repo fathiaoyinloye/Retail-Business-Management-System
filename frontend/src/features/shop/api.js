@@ -9,4 +9,10 @@ export const createShop = (name, businessId) => fetchWithCookies(`/api/shops`, {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, businessId }),
 }).then(r => r.json());
+export const fetchShopPricing = (shopId) => fetchWithCookies(`/api/shop-variation-pricing/shop/${shopId}`).then(r => r.json());
+export const assignShopPricing = (shopId, businessId, productId, variationId, costPrice, minSellingPrice) => fetchWithCookies(`/api/shop-variation-pricing`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ shopId, businessId, productId, variationId, costPrice, minSellingPrice }),
+}).then(r => r.json());
 //# sourceMappingURL=api.js.map

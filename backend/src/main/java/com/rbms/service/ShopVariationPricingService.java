@@ -89,8 +89,16 @@ public class ShopVariationPricingService {
 
     /** Get all pricing for a business across all shops. */
     public List<ShopVariationPricingDto> getPricingByBusiness(Integer businessId) {
-        List<ShopVariationPricing> pricings = pricingRepository.findByBusinessIdAndShopId(businessId, null);
-        // This won't work as-is; need to fix the query
-        return null;
+        List<ShopVariationPricing> pricings = pricingRepository.findByBusinessId(businessId);
+        return pricings.stream()
+                .map(p -> {
+                    ShopVariationPricingDto dto = new ShopVariationPricingDto();
+                    dto.setShopVariationPricingId(p.getShopVariationPricingId());
+                    dto.setShopId(p.getShopId());
+                    dto.setProductId(p.getProductId());
+                    dto.setVariationId(p.getVariationId());
+                    return dto;
+                })
+                .collect(Collectors.toList());
     }
 }

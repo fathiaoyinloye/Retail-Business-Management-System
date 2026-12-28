@@ -8,9 +8,49 @@ import { fetchWithCookies } from '@/utils/fetchWithCookies';
 export const fetchProducts = () =>
   fetchWithCookies(`/api/products`).then(r => r.json());
 
-export const createProduct = (name: string, shopId: number) =>
+export const createProduct = (name: string, businessId: number) =>
   fetchWithCookies(`/api/products`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, shopId }),
+    body: JSON.stringify({ name, businessId }),
+  }).then(r => r.json());
+
+export const fetchProductVariations = (businessId: number) =>
+  fetchWithCookies(`/api/product-variations?businessId=${businessId}`).then(
+    r => r.json()
+  );
+
+export const createProductVariation = (
+  businessId: number,
+  productId: number,
+  dimensionType: string,
+  dimensionValue: string
+) =>
+  fetchWithCookies(`/api/product-variations`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ businessId, productId, dimensionType, dimensionValue }),
+  }).then(r => r.json());
+
+export const fetchShopVariationPricing = (
+  shopId: number,
+  productId: number,
+  variationId: number
+) =>
+  fetchWithCookies(
+    `/api/shop-variation-pricing?shopId=${shopId}&productId=${productId}&variationId=${variationId}`
+  ).then(r => r.json());
+
+export const assignShopVariationPricing = (
+  shopId: number,
+  businessId: number,
+  productId: number,
+  variationId: number,
+  costPrice: number,
+  minSellingPrice: number
+) =>
+  fetchWithCookies(`/api/shop-variation-pricing`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ shopId, businessId, productId, variationId, costPrice, minSellingPrice }),
   }).then(r => r.json());
