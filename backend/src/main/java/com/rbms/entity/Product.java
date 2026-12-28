@@ -2,12 +2,11 @@ package com.rbms.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import java.math.BigDecimal;
 
 /**
- * Product entity - belongs to a Business and is shared across its shops.
- * costPrice is owner-sensitive and only visible to BUSINESS_OWNER role.
- * DTOs for non-owner roles will mask or omit this field.
+ * Product entity representing a product within a business.
+ * A product belongs to exactly one business and can be carried by multiple shops.
+ * Products are shared across shops within a business, but each shop has independent pricing via SHOP_VARIATION_PRICING.
  */
 @Entity
 @Table(name = "PRODUCT")
@@ -21,16 +20,21 @@ public class Product {
     @Column(name = "business_id", nullable = false)
     private Integer businessId;
 
-    @Column(name = "name", nullable = false)
+    @Column(name = "name", nullable = false, length = 255)
     private String name;
-
-    @Column(name = "cost_price", nullable = false, precision = 21, scale = 2)
-    private BigDecimal costPrice;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    // Getters and setters
+    // Default constructor
+    public Product() {}
+
+    public Product(Integer productId, Integer businessId, String name, LocalDateTime createdAt) {
+        this.productId = productId;
+        this.businessId = businessId;
+        this.name = name;
+        this.createdAt = createdAt;
+    }
 
     public Integer getProductId() {
         return productId;
@@ -54,14 +58,6 @@ public class Product {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public BigDecimal getCostPrice() {
-        return costPrice;
-    }
-
-    public void setCostPrice(BigDecimal costPrice) {
-        this.costPrice = costPrice;
     }
 
     public LocalDateTime getCreatedAt() {
