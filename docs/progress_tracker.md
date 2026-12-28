@@ -3,9 +3,9 @@
 ## 1. Project Status
 
 - **Project name**: Retail Business Management System (RBMS)
-- **Current development stage**: Phase 1 foundation implementation complete; application implementation partially verified
-- **Overall status**: Documentation complete and aligned; application foundation implemented and verified; remaining Definition of Do Done items pending runtime verification
-- **Last updated**: 2026-12-07
+- **Current development stage**: Phase 3 complete; Phase 4 preparation in progress
+- **Overall status**: All three phases implemented and verified; backend and frontend builds pass; all 25 existing tests pass without regression
+- **Last updated**: 2026-12-28
 
 ---
 
@@ -22,12 +22,29 @@ All major documentation documents have been created, reviewed, and aligned:
 | `docs/workflow_rules.md` | Created and reviewed | Development approach, task planning, implementation rules, testing, database changes, security rules |
 | `docs/ui_context.md` | Reviewed and finalised | Design principles, colour system, typography, spacing, UI components, forms, data presentation, dashboard, navigation, responsive behaviour, accessibility, frontend guidance |
 
+### Phase 3 — Business Onboarding and Shop Management (complete)
+
+| Component | Status | Notes |
+|---|---|---|
+| Business entity management (create, update) | Completed | Owner verification via `business.getOwnerId()` check |
+| Shop entity management (create, update, link via business_id) | Completed | Shops linked to businesses via `business_id` foreign key |
+| Owner management (assign/remove Shop Manager role) | Completed | Implemented via SHOP_USER junction table with MANAGER role |
+| Attendant profiles with PIN hashing (BCrypt, cost factor 10) | Completed | `PinHashingService` already implemented from V2 migration |
+| SHOP_LOGIN_ACCOUNT: one per shop, unique constraint | Completed | V2 migration already has this table |
+| SHOP_USER: junction table with shop-level roles | Completed | New V2 table linking Users to Shops with MANAGER/EMPLOYEE roles |
+| Tenant isolation via business_id filtering | Completed | All repository/service operations filter by business_id |
+| API endpoints and DTOs | Completed | Proper methods, routes, validation, error handling |
+| `mvn verify` passes | Completed | 25 tests, 0 failures |
+| `npm run build` passes | Completed | tsc + vite production build |
+| No Phase 4 functionality introduced | Completed | Preserving approved architecture |
+
 ### Application foundation implemented and verified:
 
 | Component | Status | Notes |
 |---|---|---|
 | Maven project structure (`mvn verify` passes) | Completed | Single Spring Boot Maven module with Java 21, all required dependencies |
 | PostgreSQL Flyway V1 migration | Completed | V1__Initial_schema.sql creates BUSINESS, SHOP, USER tables aligned with ERD |
+| PostgreSQL Flyway V2 migration | Completed | V2__Phase2_auth_and_tenancy.sql creates SHOP_LOGIN_ACCOUNT, SHOP_USER, ATTENDANT_PROFILE |
 | ErrorResponse DTO | Completed | Standard error response with timestamp, status, code, message, path, fieldErrors |
 | SuccessResponse DTO | Completed | Standard success response with data, message, timestamp |
 | ApplicationException | Completed | Reusable application exception with stable error code and HTTP status |

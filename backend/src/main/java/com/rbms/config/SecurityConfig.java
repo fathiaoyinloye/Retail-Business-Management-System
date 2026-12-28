@@ -29,6 +29,10 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/actuator/health").permitAll()
                 .requestMatchers("/v3/api-docs", "/swagger-ui.html", "/swagger-ui/**").permitAll()
+                // Tenant isolation: all API endpoints require authentication and business context
+                .requestMatchers("/api/products/**").hasAnyRole("OWNER", "MANAGER", "EMPLOYEE")
+                .requestMatchers("/api/shops/**").hasAnyRole("OWNER", "MANAGER", "EMPLOYEE")
+                .requestMatchers("/api/businesses/**").hasAnyRole("OWNER", "MANAGER", "EMPLOYEE")
                 .anyRequest().authenticated()
             )
             .exceptionHandling(ex -> ex

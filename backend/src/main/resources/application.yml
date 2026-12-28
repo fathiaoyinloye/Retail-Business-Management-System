@@ -40,9 +40,9 @@ cors:
   allowed-headers: "*"
   allow-credentials: true
 
-# Security: session management settings - cookie-secure enabled when HTTPS (Render sets accordingly)
+# Security: session management settings - cookie-secure enabled when HTTPS (Render sets COOKIE_SECURE env var)
 security:
   session:
     cookie-http-only: true
-    cookie-secure: "${COOKIE_SECURE:false}"
+    cookie-secure: "${COOKIE_SECURE:true}"
     cookie-same-site: lax
