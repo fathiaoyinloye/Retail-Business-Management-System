@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
+import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/api/v1/shop-variation-pricing")
@@ -30,8 +31,8 @@ public class ShopVariationPricingController {
                                                   @RequestParam Integer businessId,
                                                   @RequestParam Integer productId,
                                                   @RequestParam Integer variationId,
-                                                  @RequestParam Double costPrice,
-                                                  @RequestParam Double minSellingPrice,
+                                                  @RequestParam BigDecimal costPrice,
+                                                  @RequestParam BigDecimal minSellingPrice,
                                                   @AuthenticationPrincipal User user) {
         return pricingService.assignPricing(shopId, businessId, productId, variationId, costPrice, minSellingPrice);
     }

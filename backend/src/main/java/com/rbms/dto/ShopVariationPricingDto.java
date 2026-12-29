@@ -1,5 +1,7 @@
 package com.rbms.dto;
 
+import java.math.BigDecimal;
+
 /**
  * ShopVariationPricingDto for API responses - shop-specific pricing.
  * This DTO omits cost_price and min_selling_price for non-owner roles.
@@ -43,14 +45,14 @@ class ShopVariationPricingOwnerDto {
     private Integer shopId;
     private Integer productId;
     private Integer variationId;
-    private Double costPrice;
-    private Double minSellingPrice;
+    private BigDecimal costPrice;
+    private BigDecimal minSellingPrice;
 
     // Default constructor
     public ShopVariationPricingOwnerDto() {}
 
     public ShopVariationPricingOwnerDto(Integer shopVariationPricingId, Integer shopId, Integer productId,
-                                         Integer variationId, Double costPrice, Double minSellingPrice) {
+                                         Integer variationId, BigDecimal costPrice, BigDecimal minSellingPrice) {
         this.shopVariationPricingId = shopVariationPricingId;
         this.shopId = shopId;
         this.productId = productId;
@@ -67,8 +69,8 @@ class ShopVariationPricingOwnerDto {
     public void setProductId(Integer productId) { this.productId = productId; }
     public Integer getVariationId() { return variationId; }
     public void setVariationId(Integer variationId) { this.variationId = variationId; }
-    public Double getCostPrice() { return costPrice; }
-    public void setCostPrice(Double costPrice) { this.costPrice = costPrice; }
-    public Double getMinSellingPrice() { return minSellingPrice; }
-    public void setMinSellingPrice(Double minSellingPrice) { this.minSellingPrice = minSellingPrice; }
+    public BigDecimal getCostPrice() { return costPrice; }
+    public void setCostPrice(BigDecimal costPrice) { this.costPrice = costPrice; }
+    public BigDecimal getMinSellingPrice() { return minSellingPrice; }
+    public void setMinSellingPrice(BigDecimal minSellingPrice) { this.minSellingPrice = minSellingPrice; }
 }

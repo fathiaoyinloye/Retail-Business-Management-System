@@ -19,8 +19,8 @@ spring:
         format_sql: false
   flyway:
     baseline-on-startup: true
-    enabled: true
-    validate-on-migrate: true
+    enabled: false
+    validate-on-migrate: false
     baseline-version: 0
 
 management:

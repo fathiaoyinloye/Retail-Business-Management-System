@@ -1,5 +1,5 @@
 export declare const fetchCurrentStock: (shopId: number, productId: number, variationId?: number) => Promise<any>;
-export declare const recordOpeningStock: (shopId: number, productId: number, quantity: number, userId: number) => Promise<any>;
+export declare const recordOpeningStock: (shopId: number, productId: number, quantity: number, userId: number, variationId?: number) => Promise<any>;
 export declare const recordStockMovement: (movement: {
     shopId: number;
     productId: number;

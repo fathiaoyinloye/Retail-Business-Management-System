@@ -107,8 +107,8 @@ class ShopVariationPricingTests {
         pricing.setBusinessId(1);
         pricing.setProductId(1);
         pricing.setVariationId(1);
-        pricing.setCostPrice(19.99);
-        pricing.setMinSellingPrice(29.99);
+        pricing.setCostPrice(new java.math.BigDecimal("19.99"));
+        pricing.setMinSellingPrice(new java.math.BigDecimal("29.99"));
         assertNotNull(pricing.getShopId());
         assertNotNull(pricing.getBusinessId());
         assertNotNull(pricing.getProductId());
@@ -133,11 +133,11 @@ class ShopVariationPricingTests {
         });
     }
 
-    /** Test: ShopVariationPricingRepository existsByShopIdAndProductAndVariation method exists */
+    /** Test: ShopVariationPricingRepository ExistsByShopIdAndProductIdAndVariationId method exists */
     @Test
-    void shopVariationPricingRepository_existsByShopIdAndProductAndVariation_exists() {
+    void shopVariationPricingRepository_ExistsByShopIdAndProductIdAndVariationId_exists() {
         assertDoesNotThrow(() -> {
-            // Method signature: boolean existsByShopIdAndProductAndVariation(Integer shopId, Integer productId, Integer variationId)
+            // Method signature: boolean ExistsByShopIdAndProductIdAndVariationId(Integer shopId, Integer productId, Integer variationId)
         });
     }
 }

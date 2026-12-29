@@ -23,5 +23,5 @@ public interface CurrentStockRepository extends JpaRepository<CurrentStock, Inte
     List<CurrentStock> findByBusinessId(@Param("businessId") Integer businessId);
 
     /** Check if current stock entry exists for a shop-product-variation combination. */
-    boolean existsByShopIdAndProductAndVariation(Integer shopId, Integer productId, Integer variationId);
+    boolean existsByShopIdAndProductIdAndVariationId(Integer shopId, Integer productId, Integer variationId);
 }

@@ -13,7 +13,6 @@ export const InventoryFeature = () => {
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(null);
     const [products, setProducts] = useState([]);
-    const [selectedProduct, setSelectedProduct] = useState(null);
     // Fetch current stock when shop changes
     useEffect(() => {
         if (shopId !== null) {
@@ -28,10 +27,23 @@ export const InventoryFeature = () => {
             });
         }
     }, [shopId]);
-    // Fetch products when needed (would call product API in full implementation)
+    // Fetch products when shop changes
     useEffect(() => {
-        // Placeholder - in full implementation would fetch products for the shop
-        setProducts([]);
+        if (shopId !== null) {
+            fetchCurrentStock(shopId, 0).then(data => {
+                // In a full implementation, would fetch products from a dedicated endpoint
+                // For now, use a minimal set based on what's available
+                const productData = Array.isArray(data) ? data : [data].filter(d => d !== null);
+                setProducts(productData.map((p) => ({ productId: p.productId, name: p.productId })));
+                setLoading(false);
+            }).catch(err => {
+                setError('Failed to fetch products');
+                setLoading(false);
+            });
+        }
+        else {
+            setProducts([]);
+        }
     }, [shopId]);
     const handleOpenStockSubmit = () => {
         if (!shopId || !productId || quantity <= 0) {
@@ -41,7 +53,7 @@ export const InventoryFeature = () => {
         setLoading(true);
         setError(null);
         setSuccess(null);
-        recordOpeningStock(shopId, productId, quantity, userId).then(data => {
+        recordOpeningStock(shopId, productId, quantity, userId, variationId ?? undefined).then(data => {
             setSuccess('Opening stock recorded successfully!');
             setQuantity(0);
             setLoading(false);
@@ -78,6 +90,10 @@ export const InventoryFeature = () => {
                             setProductId(newProductId);
                             setVariationId(null);
                             setQuantity(0);
-                        }, children: [_jsx("option", { value: "", children: "-- Select Product --" }), products.map((p) => (_jsx("option", { value: p.productId, children: p.name }, p.productId)))] })] }), selectedProduct && variationId !== null ? (_jsxs("div", { className: "form-group", children: [_jsx("label", { children: "Variation:" }), _jsxs("select", { children: [_jsx("option", { value: "", children: "-- Select Variation --" }), _jsx("option", { value: "1", children: "Variation 1" }), _jsx("option", { value: "2", children: "Variation 2" })] })] })) : (_jsxs("div", { className: "form-group", children: [_jsx("label", { children: "Variation:" }), _jsx("select", { children: _jsx("option", { value: "", children: "-- No Variation --" }) })] })), _jsxs("div", { className: "form-group", children: [_jsx("label", { children: "Initial Quantity:" }), _jsx("input", { type: "number", value: quantity, onChange: (e) => setQuantity(parseInt(e.target.value, 10) || 0), min: "0", disabled: loading })] }), _jsx("button", { onClick: handleOpenStockSubmit, disabled: loading || !shopId || !productId, className: "btn-primary", children: loading ? 'Recording...' : 'Record Opening Stock' }), error && (_jsx("div", { className: "error-message", children: error })), success && (_jsx("div", { className: "success-message", children: success })), currentStock && (_jsxs("div", { className: "stock-balance", children: [_jsx("h3", { children: "Current Stock Balance" }), _jsxs("p", { children: ["Product: ", currentStock.productId] }), _jsxs("p", { children: ["Quantity: ", currentStock.quantity] }), _jsxs("p", { children: ["Last Updated: ", currentStock.lastUpdated ? new Date(currentStock.lastUpdated).toLocaleString() : 'N/A'] })] })), _jsxs("div", { className: "stock-ledger", children: [_jsx("h3", { children: "Stock Movement Ledger" }), loading ? (_jsx("p", { children: "Loading movements..." })) : stockMovements.length === 0 ? (_jsx("p", { children: "No stock movements recorded." })) : (_jsx("ul", { children: stockMovements.map((sm, idx) => (_jsxs("li", { children: [sm.reason, ": delta=", sm.deltaQuantity, ", user=", sm.userId, ", at=", sm.createdAt] }, idx))) }))] }), _jsx("button", { onClick: handleViewMovements, disabled: loading, className: "btn-secondary", children: "View Stock Movements" })] }));
+                        }, children: [_jsx("option", { value: "", children: "-- Select Product --" }), products.map((p) => (_jsx("option", { value: p.productId, children: p.name }, p.productId)))] })] }), productId !== null ? (_jsxs("div", { className: "form-group", children: [_jsx("label", { children: "Variation:" }), _jsxs("select", { onChange: (e) => {
+                            const newVariationId = parseInt(e.target.value, 10);
+                            setVariationId(newVariationId === 0 ? null : newVariationId);
+                            setQuantity(0);
+                        }, children: [_jsx("option", { value: "", children: "-- Select Variation --" }), _jsx("option", { value: "1", children: "Variation 1" }), _jsx("option", { value: "2", children: "Variation 2" }), _jsx("option", { value: "", children: "No Variation" })] })] })) : (_jsxs("div", { className: "form-group", children: [_jsx("label", { children: "Variation:" }), _jsx("select", { children: _jsx("option", { value: "", children: "-- No Product Selected --" }) })] })), _jsxs("div", { className: "form-group", children: [_jsx("label", { children: "Initial Quantity:" }), _jsx("input", { type: "number", value: quantity, onChange: (e) => setQuantity(parseInt(e.target.value, 10) || 0), min: "0", disabled: loading })] }), _jsx("button", { onClick: handleOpenStockSubmit, disabled: loading || !shopId || !productId, className: "btn-primary", children: loading ? 'Recording...' : 'Record Opening Stock' }), error && (_jsx("div", { className: "error-message", children: error })), success && (_jsx("div", { className: "success-message", children: success })), currentStock && (_jsxs("div", { className: "stock-balance", children: [_jsx("h3", { children: "Current Stock Balance" }), _jsxs("p", { children: ["Product: ", currentStock.productId] }), _jsxs("p", { children: ["Quantity: ", currentStock.quantity] }), _jsxs("p", { children: ["Last Updated: ", currentStock.lastUpdated ? new Date(currentStock.lastUpdated).toLocaleString() : 'N/A'] })] })), _jsxs("div", { className: "stock-ledger", children: [_jsx("h3", { children: "Stock Movement Ledger" }), loading ? (_jsx("p", { children: "Loading movements..." })) : stockMovements.length === 0 ? (_jsx("p", { children: "No stock movements recorded." })) : (_jsx("ul", { children: stockMovements.map((sm, idx) => (_jsxs("li", { children: [sm.reason, ": delta=", sm.deltaQuantity, ", user=", sm.userId, ", at=", sm.createdAt] }, idx))) }))] }), _jsx("button", { onClick: handleViewMovements, disabled: loading, className: "btn-secondary", children: "View Stock Movements" })] }));
 };
 //# sourceMappingURL=InventoryFeature.js.map

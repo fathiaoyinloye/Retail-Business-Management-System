@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.math.BigDecimal;
 
 /**
  * ShopVariationPricing service managing shop-specific cost price and minimum selling price per variation.
@@ -29,7 +30,7 @@ public class ShopVariationPricingService {
     @Transactional
     public ShopVariationPricingDto assignPricing(Integer shopId, Integer businessId,
                                                   Integer productId, Integer variationId,
-                                                  Double costPrice, Double minSellingPrice) {
+                                                  BigDecimal costPrice, BigDecimal minSellingPrice) {
         // Check if pricing already exists
         Optional<ShopVariationPricing> existing = pricingRepository.findByShopIdAndProductAndVariation(shopId, productId, variationId);
 

@@ -21,7 +21,7 @@ public interface ShopVariationPricingRepository extends JpaRepository<ShopVariat
     List<ShopVariationPricing> findByBusinessIdAndShopId(@Param("businessId") Integer businessId, @Param("shopId") Integer shopId);
 
     /** Check if pricing exists for a shop-variation combination. */
-    boolean existsByShopIdAndProductAndVariation(Integer shopId, Integer productId, Integer variationId);
+    boolean existsByShopIdAndProductIdAndVariationId(Integer shopId, Integer productId, Integer variationId);
 
     /** Find pricing by business ID (tenant isolation). */
     @Query("SELECT svp FROM ShopVariationPricing svp WHERE svp.businessId = :businessId")

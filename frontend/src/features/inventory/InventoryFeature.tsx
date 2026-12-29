@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import { fetchCurrentStock, recordOpeningStock, recordStockMovement } from '@/features/inventory/api'
-import { CurrentStockDto, StockMovementDto, OpeningStockRequest } from '@/features/inventory/types'
+import { fetchCurrentStock, recordOpeningStock } from '@/features/inventory/api'
+import { CurrentStockDto, StockMovementDto } from '@/features/inventory/types'
 
 export const InventoryFeature = () => {
   const [shopId, setShopId] = useState<number | null>(null)
@@ -14,7 +14,6 @@ export const InventoryFeature = () => {
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
   const [products, setProducts] = useState<any[]>([])
-  const [selectedProduct, setSelectedProduct] = useState<any | null>(null)
 
   // Fetch current stock when shop changes
   useEffect(() => {
@@ -33,10 +32,24 @@ export const InventoryFeature = () => {
     }
   }, [shopId])
 
-  // Fetch products when needed (would call product API in full implementation)
+  // Fetch products when shop changes
   useEffect(() => {
-    // Placeholder - in full implementation would fetch products for the shop
-    setProducts([])
+    if (shopId !== null) {
+      fetchCurrentStock(shopId, 0).then(
+        data => {
+          // In a full implementation, would fetch products from a dedicated endpoint
+          // For now, use a minimal set based on what's available
+          const productData = Array.isArray(data) ? data : [data].filter(d => d !== null)
+          setProducts(productData.map((p: any) => ({ productId: p.productId, name: p.productId })))
+          setLoading(false)
+        }
+      ).catch(err => {
+        setError('Failed to fetch products')
+        setLoading(false)
+      })
+    } else {
+      setProducts([])
+    }
   }, [shopId])
 
   const handleOpenStockSubmit = () => {
@@ -49,7 +62,7 @@ export const InventoryFeature = () => {
     setError(null)
     setSuccess(null)
 
-    recordOpeningStock(shopId, productId, quantity, userId).then(
+    recordOpeningStock(shopId, productId, quantity, userId, variationId ?? undefined).then(
       data => {
         setSuccess('Opening stock recorded successfully!')
         setQuantity(0)
@@ -126,20 +139,27 @@ export const InventoryFeature = () => {
       </div>
 
       {/* Variation Selection */}
-      {selectedProduct && variationId !== null ? (
+      {productId !== null ? (
         <div className="form-group">
           <label>Variation:</label>
-          <select>
+          <select
+            onChange={(e) => {
+              const newVariationId = parseInt(e.target.value, 10)
+              setVariationId(newVariationId === 0 ? null : newVariationId)
+              setQuantity(0)
+            }}
+          >
             <option value="">-- Select Variation --</option>
             <option value="1">Variation 1</option>
             <option value="2">Variation 2</option>
+            <option value="">No Variation</option>
           </select>
         </div>
       ) : (
         <div className="form-group">
           <label>Variation:</label>
           <select>
-            <option value="">-- No Variation --</option>
+            <option value="">-- No Product Selected --</option>
           </select>
         </div>
       )}

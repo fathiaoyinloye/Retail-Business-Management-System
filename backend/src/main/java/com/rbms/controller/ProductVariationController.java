@@ -32,13 +32,13 @@ public class ProductVariationController {
     }
 
     /** Get all variations for a business (tenant isolation). */
-    @GetMapping
+    @GetMapping(params = "!productId")
     public List<ProductVariationDto> getVariationsByBusiness(@RequestParam Integer businessId) {
         return variationService.getVariationsByBusiness(businessId);
     }
 
     /** Get variations for a product within a business. */
-    @GetMapping
+    @GetMapping(params = "productId")
     public List<ProductVariationDto> getVariationsByProduct(@RequestParam Integer businessId,
                                                             @RequestParam Integer productId) {
         return variationService.getVariationsByProduct(businessId, productId);

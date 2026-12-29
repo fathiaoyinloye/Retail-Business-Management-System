@@ -1,6 +1,7 @@
 package com.rbms.entity;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -31,10 +32,10 @@ public class ShopVariationPricing {
     private Integer variationId;
 
     @Column(name = "cost_price", nullable = false, precision = 19, scale = 4)
-    private Double costPrice; // Using Double for NUMERIC precision; service layer uses BigDecimal
+    private BigDecimal costPrice;
 
     @Column(name = "min_selling_price", nullable = false, precision = 19, scale = 4)
-    private Double minSellingPrice; // Using Double for NUMERIC precision; service layer uses BigDecimal
+    private BigDecimal minSellingPrice;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -43,7 +44,7 @@ public class ShopVariationPricing {
     public ShopVariationPricing() {}
 
     public ShopVariationPricing(Integer shopVariationPricingId, Integer shopId, Integer businessId,
-                                Integer productId, Integer variationId, Double costPrice, Double minSellingPrice,
+                                Integer productId, Integer variationId, BigDecimal costPrice, BigDecimal minSellingPrice,
                                 LocalDateTime createdAt) {
         this.shopVariationPricingId = shopVariationPricingId;
         this.shopId = shopId;
@@ -95,19 +96,19 @@ public class ShopVariationPricing {
         this.variationId = variationId;
     }
 
-    public Double getCostPrice() {
+    public BigDecimal getCostPrice() {
         return costPrice;
     }
 
-    public void setCostPrice(Double costPrice) {
+    public void setCostPrice(BigDecimal costPrice) {
         this.costPrice = costPrice;
     }
 
-    public Double getMinSellingPrice() {
+    public BigDecimal getMinSellingPrice() {
         return minSellingPrice;
     }
 
-    public void setMinSellingPrice(Double minSellingPrice) {
+    public void setMinSellingPrice(BigDecimal minSellingPrice) {
         this.minSellingPrice = minSellingPrice;
     }
 

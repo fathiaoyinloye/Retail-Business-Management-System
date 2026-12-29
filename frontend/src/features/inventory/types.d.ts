@@ -21,6 +21,7 @@ export interface OpeningStockRequest {
     productId: number;
     quantity: number;
     userId: number;
+    variationId?: number;
 }
 export interface StockMovementRequest {
     shopId: number;
