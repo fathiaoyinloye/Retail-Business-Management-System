@@ -1,1 +1,1 @@
-{"version":3,"file":"api.d.ts","sourceRoot":"","sources":["api.ts"],"names":[],"mappings":"AAGA,eAAO,MAAM,cAAc,GAAI,SAAS,MAAM,qBAAwB,CAAA;AACtE,eAAO,MAAM,cAAc,GAAI,UAAU,MAAM,EAAE,OAAO,GAAG,EAAE,gBAAwB,CAAA"}
+{"version":3,"file":"api.d.ts","sourceRoot":"","sources":["api.ts"],"names":[],"mappings":"AAKA,eAAO,MAAM,cAAc,wBAG1B,CAAA;AAED,eAAO,MAAM,cAAc,mBAG1B,CAAA"}

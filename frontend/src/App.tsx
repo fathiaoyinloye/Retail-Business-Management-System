@@ -5,6 +5,7 @@ import { ShopFeature } from './features/shop/ShopFeature'
 import { ProductFeature } from './features/product/ProductFeature'
 import { BusinessFeature } from './features/business/BusinessFeature'
 import { IdentityFeature } from './features/identity/IdentityFeature'
+import { PurchaseFeature } from './features/purchase/PurchaseFeature'
 
 export function App() {
   return (
@@ -15,6 +16,7 @@ export function App() {
           <Route path="product" element={<ProductFeature />} />
           <Route path="business" element={<BusinessFeature />} />
           <Route path="identity" element={<IdentityFeature />} />
+          <Route path="purchase" element={<PurchaseFeature />} />
         </Routes>
       </MainLayout>
     </Router>
