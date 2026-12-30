@@ -1,1 +1,1 @@
-{"version":3,"file":"BusinessFeature.d.ts","sourceRoot":"","sources":["BusinessFeature.tsx"],"names":[],"mappings":"AAAA,OAAO,KAAK,MAAM,OAAO,CAAA;AAEzB,eAAO,MAAM,eAAe,yBAE3B,CAAA"}
+{"version":3,"file":"BusinessFeature.d.ts","sourceRoot":"","sources":["BusinessFeature.tsx"],"names":[],"mappings":"AAAA,OAAO,KAA8B,MAAM,OAAO,CAAA;AAMlD,eAAO,MAAM,eAAe,yBAiP3B,CAAA"}

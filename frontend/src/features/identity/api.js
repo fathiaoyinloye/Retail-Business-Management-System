@@ -1,15 +1,24 @@
-import { fetchWithCookies } from '@/utils/fetchWithCookies';
-// API calls use relative /api/... paths for production compatibility.
-// The browser resolves these against the same origin as the frontend.
-// VITE_API_BASE_URL is no longer prepended to API paths.
-// API client functions for identity module endpoints
-export const fetchUsers = () => fetchWithCookies(`/api/users`).then(r => r.json());
-export const login = (credentials) => fetchWithCookies(`/api/auth/login`, {
+import { apiRequest } from '@/utils/fetchWithCookies';
+// API client functions for identity module endpoints.
+// Backend contract (AuthController):
+//   POST /api/v1/auth/login    <- { username, password } -> SessionResponse (200) | ErrorResponse (401)
+//   GET  /api/v1/auth/session  -> SessionResponse { authenticated, user, csrfToken } | 401
+//   POST /api/v1/auth/logout   -> SessionResponse { authenticated: false}
+//
+// Sessions are server-side (HttpOnly cookie); the XSRF-TOKEN cookie is read by
+// fetchWithCookies() and echoed back in the X-CSRF-TOKEN header on mutations.
+// User administration lives in features/shop/api.ts.
+export const login = (credentials) => apiRequest(`/api/v1/auth/login`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(credentials),
-}).then(r => r.json());
-export const logout = () => fetchWithCookies(`/api/auth/logout`, {
-    method: 'POST',
-}).then(r => r.json());
+});
+export const logout = async () => {
+    try {
+        await apiRequest(`/api/v1/auth/logout`, { method: 'POST' });
+    }
+    catch {
+        // Network failure on logout is non-critical; the local session state is cleared by the caller.
+    }
+};
+export const fetchSession = () => apiRequest(`/api/v1/auth/session`);
 //# sourceMappingURL=api.js.map

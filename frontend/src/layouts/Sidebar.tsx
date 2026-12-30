@@ -24,11 +24,6 @@ export const Sidebar = () => {
           </a>
         </li>
         <li>
-          <a href="#sales" className="flex items-center px-3 py-2 rounded hover:bg-primary-transition text-main-text">
-            <span className="mr-2">Sales</span>
-          </a>
-        </li>
-        <li>
           <a href="#reports" className="flex items-center px-3 py-2 rounded hover:bg-primary-transition text-main-text">
             <span className="mr-2">Reports</span>
           </a>

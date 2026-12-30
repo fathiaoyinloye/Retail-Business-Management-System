@@ -10,9 +10,9 @@ export const useAuth = () => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        // Check session via cookies-based auth (401 throws -> caught below)
-        const response = await fetchSession()
-        const data = await response.json()
+        // Check session via cookies-based auth
+        // fetchSession returns parsed data via apiRequest
+        const data = await fetchSession()
         setIsAuthenticated(data.authenticated || false)
         if (data.user) {
           setUser(data.user)

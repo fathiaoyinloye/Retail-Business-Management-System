@@ -11,7 +11,9 @@
   "typescript.experimentalDecorators": true,
   "javascript.updateImportsOnFileMove.enabled": "always",
   "editor.formatOnSave": true,
-  "editor.rulers": [120],
+  "editor.rulers": [
+    120
+  ],
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
   "editor.codeActionsOnSave": {

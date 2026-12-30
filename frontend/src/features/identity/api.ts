@@ -1,4 +1,4 @@
-import { fetchWithCookies } from '../../utils/fetchWithCookies';
+import { fetchWithCookies, apiRequest } from '@/utils/fetchWithCookies';
 
 // API client functions for identity module endpoints.
 // Backend contract (AuthController):
@@ -8,20 +8,39 @@ import { fetchWithCookies } from '../../utils/fetchWithCookies';
 //
 // Sessions are server-side (HttpOnly cookie); the XSRF-TOKEN cookie is read by
 // fetchWithCookies() and echoed back in the X-CSRF-TOKEN header on mutations.
-// User administration lives in features/staff/api.ts.
+// User administration lives in features/shop/api.ts.
 
 export const login = (credentials: { username: string; password: string }) =>
-  fetchWithCookies(`/api/v1/auth/login`, {
+  apiRequest<SessionResponse>(`/api/v1/auth/login`, {
     method: 'POST',
     body: JSON.stringify(credentials),
   });
 
 export const logout = async () => {
   try {
-    await fetchWithCookies(`/api/v1/auth/logout`, { method: 'POST' });
+    await apiRequest<SessionResponse>(`/api/v1/auth/logout`, { method: 'POST' });
   } catch {
     // Network failure on logout is non-critical; the local session state is cleared by the caller.
   }
 };
 
-export const fetchSession = () => fetchWithCookies(`/api/v1/auth/session`);
+export const fetchSession = () => apiRequest<SessionResponse>(`/api/v1/auth/session`);
+
+export interface SessionUser {
+  userId: number;
+  username: string;
+  role: 'OWNER' | 'MANAGER' | 'EMPLOYEE';
+  businessId: number | null;
+  shopId: number | null;
+}
+
+export interface SessionResponse {
+  authenticated: boolean;
+  user: SessionUser | null;
+  csrfToken?: string;
+}
+
+export interface LoginRequest {
+  username: string;
+  password: string;
+}

@@ -2,6 +2,7 @@
 import { fetchWithCookies } from '@/utils/fetchWithCookies';
 // API client functions for inventory module endpoints
 export const fetchCurrentStock = (shopId, productId, variationId) => fetchWithCookies(`/api/current-stock?shopId=${shopId}&productId=${productId}${variationId !== undefined ? `&variationId=${variationId}` : ''}`).then(r => r.json());
+export const fetchStockMovements = (shopId, variationId) => fetchWithCookies(`/api/stock-movements?shopId=${shopId}${variationId !== undefined ? `&variationId=${variationId}` : ''}`).then(r => r.json());
 export const recordOpeningStock = (shopId, productId, quantity, userId, variationId) => fetchWithCookies(`/api/current-stock/opening`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

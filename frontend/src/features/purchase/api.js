@@ -5,8 +5,8 @@ export const fetchPurchases = async () => {
     // placeholder - would call /api/v1/purchases?shopId=X
     return [];
 };
-export const createPurchase = async () => {
+export const createPurchase = async (form) => {
     // TODO: Implement backend call
-    return {};
+    return { purchaseId: Date.now(), supplierName: form.supplier, totalCost: 0, createdAt: new Date().toISOString(), itemsCount: form.items.length };
 };
 //# sourceMappingURL=api.js.map

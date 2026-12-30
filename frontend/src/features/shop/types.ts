@@ -5,6 +5,7 @@ export interface ShopDto {
   shopId: number
   name: string
   businessId: number
+  managerUserId: number | null
   createdAt: string
 }
 

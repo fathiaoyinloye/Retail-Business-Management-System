@@ -7,6 +7,11 @@ export const fetchCurrentStock = (shopId: number, productId: number, variationId
     r => r.json()
   );
 
+export const fetchStockMovements = (shopId: number, variationId?: number) =>
+  fetchWithCookies(`/api/stock-movements?shopId=${shopId}${variationId !== undefined ? `&variationId=${variationId}` : ''}`).then(
+    r => r.json()
+  );
+
 export const recordOpeningStock = (shopId: number, productId: number, quantity: number, userId: number, variationId?: number) =>
   fetchWithCookies(`/api/current-stock/opening`, {
     method: 'POST',

@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { login, fetchSession } from './api'
+import { login, logout, fetchSession, SessionUser } from './api'
 import { ApiError } from '../../utils/fetchWithCookies'
 
-type SessionUser = {
-  userId?: number
-  username?: string
-  role?: string
-  businessId?: number | null
-  shopId?: number | null
+type CheckSessionResult = {
+  authenticated: boolean
+  user: SessionUser | null
 }
 
 export const IdentityFeature = () => {
@@ -19,22 +16,26 @@ export const IdentityFeature = () => {
   const [password, setPassword] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [user, setUser] = useState<SessionUser | null>(null)
 
   // Check the current session on mount (also handles session expiry on re-entry).
   useEffect(() => {
     let cancelled = false
     fetchSession()
-      .then((response) => response.json())
-      .then((data: { authenticated?: boolean; user?: SessionUser }) => {
+      .then((data: CheckSessionResult) => {
         if (cancelled) return
         if (data && data.authenticated) {
           setAuthenticated(true)
-          navigate('/shop', { replace: true })
+          setUser(data.user || null)
+          navigate('/business', { replace: true })
         }
       })
       .catch(() => {
         // 401/404/5xx all mean "no usable session" — show the sign-in form.
-        if (!cancelled) setAuthenticated(false)
+        if (!cancelled) {
+          setAuthenticated(false)
+          setUser(null)
+        }
       })
       .finally(() => {
         if (!cancelled) setCheckingSession(false)
@@ -56,11 +57,13 @@ export const IdentityFeature = () => {
       await login({ username: username.trim(), password })
       // Re-check the session so the UI reflects what the backend actually established.
       const session = await fetchSession().catch(() => null)
-      const data = session ? await session.json() : null
+      // fetchSession already returns parsed data via apiRequest
+      const data = session
       if (data && data.authenticated) {
         setAuthenticated(true)
+        setUser(data.user || null)
         setPassword('')
-        navigate('/shop', { replace: true })
+        navigate('/business', { replace: true })
       } else {
         setError('Sign-in did not establish a session. Please try again.')
       }
