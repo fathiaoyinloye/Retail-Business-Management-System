@@ -12,10 +12,11 @@ export const useAuth = () => {
       try {
         // Check session via cookies-based auth (401 throws -> caught below)
         const response = await fetchSession()
-        setIsAuthenticated(response.authenticated || false)
-        if (response.user) {
-          setUser(response.user)
-          setRole(response.user.role || '')
+        const data = await response.json()
+        setIsAuthenticated(data.authenticated || false)
+        if (data.user) {
+          setUser(data.user)
+          setRole(data.user.role || '')
         }
       } catch (err) {
         // Session may have expired; clear state
