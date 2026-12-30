@@ -28,5 +28,6 @@
     }
   },
   "include": ["src", "vite.config.ts"],
-  "exclude": ["node_dist", "dist"]
+  "exclude": ["node_dist", "dist"],
+  "noEmit": true
 }
