@@ -7,7 +7,6 @@ import { BusinessFeature } from './features/business/BusinessFeature'
 import { IdentityFeature } from './features/identity/IdentityFeature'
 import { InventoryFeature } from './features/inventory/InventoryFeature'
 import { PurchaseFeature } from './features/purchase/PurchaseFeature'
-import { StaffFeature } from './features/staff/StaffFeature'
 import { useAuth } from './hooks/useAuth'
 
 /** Gate for every authenticated screen: waits for the session check, then

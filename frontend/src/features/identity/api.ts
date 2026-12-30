@@ -1,4 +1,4 @@
-import { apiRequest, fetchWithCookies } from '../../utils/fetchWithCookies';
+import { fetchWithCookies } from '../../utils/fetchWithCookies';
 
 // API client functions for identity module endpoints.
 // Backend contract (AuthController):
@@ -11,7 +11,7 @@ import { apiRequest, fetchWithCookies } from '../../utils/fetchWithCookies';
 // User administration lives in features/staff/api.ts.
 
 export const login = (credentials: { username: string; password: string }) =>
-  apiRequest<any>(`/api/v1/auth/login`, {
+  fetchWithCookies(`/api/v1/auth/login`, {
     method: 'POST',
     body: JSON.stringify(credentials),
   });
@@ -24,4 +24,4 @@ export const logout = async () => {
   }
 };
 
-export const fetchSession = () => apiRequest<any>(`/api/v1/auth/session`);
+export const fetchSession = () => fetchWithCookies(`/api/v1/auth/session`);
